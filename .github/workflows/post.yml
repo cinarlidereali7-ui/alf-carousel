@@ -1,0 +1,87 @@
+name: Karusel paylas
+
+on:
+  schedule:
+    # UTC saatleri. ABD Doğu saatiyle sabah ~07:47 ve akşam ~18:23 (kış saati).
+    - cron: "47 12 * * *"
+    - cron: "23 23 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry_run = sadece hazırla ve göster, publish = yayınla, check = bağlantı testi"
+        required: true
+        default: dry_run
+        type: choice
+        options: [dry_run, publish, check]
+      topic:
+        description: "İstersen belirli bir konu (boş bırakırsan sıradaki konu)"
+        required: false
+        default: ""
+
+concurrency:
+  group: post
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    # Zamanlanmış çalışmalar sadece depo değişkeni AUTOPOST=true iken yayın yapar.
+    if: github.event_name == 'workflow_dispatch' || vars.AUTOPOST == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      PUBLISH_FACEBOOK: ${{ vars.PUBLISH_FACEBOOK || '1' }}
+      PUBLISH_INSTAGRAM: ${{ vars.PUBLISH_INSTAGRAM || '1' }}
+      MODE: ${{ github.event.inputs.mode || 'publish' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Bağlantı testi
+        if: env.MODE == 'check'
+        run: python scripts/main.py check
+
+      - name: Gönderiyi hazırla
+        if: env.MODE != 'check'
+        run: |
+          if [ -f pending.json ]; then
+            echo "Önceki çalışmadan bekleyen gönderi var, o kullanılacak."
+          else
+            python scripts/main.py prepare --topic "${{ github.event.inputs.topic }}"
+          fi
+
+      - name: Görselleri depoya gönder
+        if: env.MODE != 'check'
+        run: |
+          git config user.name "alf-bot"
+          git config user.email "alf-bot@users.noreply.github.com"
+          python scripts/main.py prune
+          git add -A
+          git commit -m "Gönderi hazırlandı" || echo "değişiklik yok"
+          git push
+          echo "SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Yayınla
+        if: env.MODE == 'publish'
+        run: |
+          sleep 10
+          python scripts/main.py publish --base-url "https://raw.githubusercontent.com/${{ github.repository }}/${SHA}"
+
+      - name: Kaydı güncelle
+        if: env.MODE == 'publish'
+        run: |
+          git add -A
+          git commit -m "Yayınlandı" || echo "değişiklik yok"
+          git push
