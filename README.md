@@ -14,6 +14,28 @@ Facebook sayfası ile Instagram hesabına paylaşır.
 5. Kartlar `posts/` klasörüne çizilir, depoya gönderilir, sonra yayınlanır.
 6. `history.json` her yayını kaydeder; aynı konu ve fotoğraf tekrar kullanılmaz.
 
+## Telif ve reklam kuralları (kodda uygulanıyor)
+
+- **Fotoğraflar:** Sadece Wikimedia Commons'ta kamu malı olanlar ve ayrıca Türkiye'de de serbest olanlar
+  kullanılır (FSEK m.27): fotoğrafçısı 70+ yıl önce ölmüş (Commons "PD-old" kategorisi), ya da 1885 ve öncesi,
+  ya da fotoğrafçısı bilinmeyen ve 1925 ve öncesi. "ABD'de kamu malı" tek başına yetmez. Fotoğrafçı adı biliniyorsa
+  her gönderide yazılır (manevi hak). Her fotoğrafın gerekçesi post.json içinde `basis` alanında durur.
+- **Metin:** Wikipedia'dan kendi cümlelerimizle yazılır. 8 kelime ve üstü birebir kopya varsa gönderi yeniden yazılır,
+  düzelmezse yayınlanmaz. Kaynak "Wikipedia (CC BY-SA)" olarak belirtilir.
+- **Reklam (Ticari Reklam Yönetmeliği m.23/A, 1 Ağustos 2026):** Para, ürün, indirim, komisyon ya da davet karşılığı
+  yapılan HER paylaşım, workflow'u elle çalıştırırken `sponsor` alanına marka adı yazılarak yapılır. Sistem o zaman
+  her kartın üstüne "REKLAM · AD — Marka" şeridi, açıklamanın en başına "Reklam | Ad: Marka ile iş birliği" ve
+  yapay zekâ desteği notu ekler. Zamanlanmış otomatik paylaşımlar asla sponsorlu olmaz.
+- **Örtülü reklam koruması:** Bir markayla anlaşma yaptığında adını config.json → `brand_partners` listesine ekle.
+  O marka sponsorsuz bir gönderide geçerse gönderi atlanır.
+
+## Denetim
+
+- `Saglik kontrolu` workflow'u her sabah 08:17'de (TR) çalışır: Facebook token'ı, Instagram limiti, son paylaşım,
+  Claude API ve bakiye tahmini, anahtar bitiş tarihi, sıradaki konu sayısı. Rapor: `reports/latest.md`.
+- Sorun olursa GitHub'da Issue açılır ve sana e-posta gelir. Paylaşım çalışması hata verirse de Issue açılır.
+- Claude'a bakiye yükleyince `config.json` → `api_budget` içindeki `topped_up_usd` ve `since` değerlerini güncelle.
+
 ## Secrets (Settings → Secrets and variables → Actions)
 
 | Ad | Ne |

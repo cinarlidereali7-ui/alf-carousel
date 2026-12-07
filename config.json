@@ -4,5 +4,24 @@
   "youtube_url": "https://www.youtube.com/@AmericanLoggingForests",
   "slides_min": 6,
   "slides_max": 8,
-  "end_cta_video": "Full story on YouTube: American Logging Forests"
+  "end_cta_video": "Full story on YouTube: American Logging Forests",
+  "channel_id": "UCXl-SIUsn_MArTXEkt0VfmA",
+  "prices_per_mtok": {
+    "claude-sonnet-5-5": [
+      2,
+      10
+    ],
+    "claude-haiku-5-5": [
+      0.1,
+      0.5
+    ]
+  },
+  "api_budget": {
+    "topped_up_usd": 10,
+    "since": "2026-12-07",
+    "warn_below_usd": 3
+  },
+  "anthropic_key_expires": "2027-12-07",
+  "max_hours_without_post": 30,
+  "brand_partners": []
 }
