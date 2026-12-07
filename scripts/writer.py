@@ -41,6 +41,8 @@ American men who like history, machines and the outdoors.
 
 Use ONLY facts that appear in the SOURCE TEXT below. Do not add names, dates, numbers or quotes
 from memory. If the source doesn't say it, leave it out.
+Take the facts, not the wording: never copy a phrase of more than six words from the source.
+Rebuild every sentence in your own words and your own order.
 
 {style}
 
@@ -157,7 +159,7 @@ def _words(t: str) -> list[str]:
     return re.findall(r"[a-z0-9']+", t.lower())
 
 
-def verbatim_problems(post: dict, source: str, n: int = 8) -> list[str]:
+def verbatim_problems(post: dict, source: str, n: int = 10) -> list[str]:
     """Kaynaktan n kelime ve üstü birebir kopya var mı? Telif için metni kendi cümlelerimizle yazıyoruz."""
     src = _words(source)
     grams = {" ".join(src[i:i + n]) for i in range(len(src) - n + 1)}
