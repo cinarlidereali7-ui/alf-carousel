@@ -144,7 +144,7 @@ def render_cover(photo, headline, kicker, handle, total, seed):
     else:
         base = sepia(cover_crop(photo, W, H))
         base = ImageEnhance.Contrast(base).enhance(1.08)
-    img = bottom_gradient(vignette(base, 0.45), 0.40)
+    img = bottom_gradient(vignette(base, 0.45), 0.30, 252)
     img = grain(img, 26, seed)
     d = ImageDraw.Draw(img)
 
@@ -156,6 +156,7 @@ def render_cover(photo, headline, kicker, handle, total, seed):
         d.text((72, y - 74), kicker, font=kf, fill=(232, 192, 140))
         d.line((72, y - 22, 72 + 90, y - 22), fill=RUST, width=4)
     for ln in lines:
+        d.text((74, y + 3), ln, font=fnt, fill=(0, 0, 0))
         d.text((72, y), ln, font=fnt, fill=CREAM)
         y += lh
     f = type_font(28)

@@ -84,9 +84,9 @@ def prepare(forced_topic: str | None = None) -> Path:
         photos = [wiki.download(i) for i in photo_infos]
 
         authors = sorted({i["author"] for i in photo_infos if i["author"]})
-        credit = ", ".join(authors[:2]) if authors else "unknown photographer"
+        credit = (", ".join(authors[:2]) + ", ") if authors else ""
         post["source_line"] = (f"Source: Wikipedia, \"{src['title']}\". "
-                               f"Photos: {credit}, public domain, via Wikimedia Commons.")
+                               f"Photos: {credit}public domain, via Wikimedia Commons.")
 
         day = dt.datetime.utcnow().strftime("%Y-%m-%d-%H%M")
         out = ROOT / "posts" / f"{day}-{slugify(topic)}"

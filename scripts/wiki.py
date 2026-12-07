@@ -1,6 +1,7 @@
 """Wikipedia'dan kaynak metin, Wikimedia Commons'tan kamu malı fotoğraf bul."""
 from __future__ import annotations
 
+import html
 import io
 import re
 
@@ -54,7 +55,14 @@ def _image_infos(titles: list[str]) -> list[dict]:
             continue
         if min(ii.get("width", 0), ii.get("height", 0)) < 700:
             continue
-        artist = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", "")).strip()
+        if re.search(r"handbill|poster|broadside|advert|map|diagram|chart|letter|page_\d|text", p["title"], re.I):
+            continue
+        artist = html.unescape(re.sub(r"<[^>]+>", " ", meta.get("Artist", {}).get("value", "")))
+        artist = re.sub(r"\s+", " ", artist).strip()
+        artist = re.sub(r"(?i)^photographer:\s*", "", artist)
+        artist = re.split(r"(?i)\s+publisher:", artist)[0].strip()
+        if re.search(r"(?i)unknown", artist) or len(artist) > 40:
+            artist = ""
         credit = re.sub(r"<[^>]+>", "", meta.get("Credit", {}).get("value", "")).strip()
         out.append({"title": p["title"], "url": ii.get("thumburl") or ii.get("url"),
                     "page": ii.get("descriptionurl"), "license": lic,
