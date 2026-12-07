@@ -27,6 +27,19 @@ CONFIG = json.loads((ROOT / "config.json").read_text())
 HISTORY = ROOT / "history.json"
 TOPICS = ROOT / "topics.txt"
 PENDING = ROOT / "pending.json"
+VIDEOS = json.loads((ROOT / "videos.json").read_text()) if (ROOT / "videos.json").exists() else []
+
+
+def find_video(topic: str, post: dict | None = None) -> dict | None:
+    """Bu konuya ait YouTube videosu: önce elle eşleştirme, sonra Claude'un önerisi."""
+    for v in VIDEOS:
+        if topic.lower() in [t.lower() for t in v.get("topics", [])]:
+            return v
+    vid = (post or {}).get("related_video_id")
+    for v in VIDEOS:
+        if vid and v["id"] == vid:
+            return v
+    return None
 
 
 def load_history() -> list[dict]:
@@ -76,7 +89,7 @@ def prepare(forced_topic: str | None = None) -> Path:
             print(f"[atla] kaynak çok kısa: {title}")
             continue
         post = writer.write_post(topic, src["title"], src["text"],
-                                 CONFIG.get("slides_min", 6), CONFIG.get("slides_max", 8))
+                                 CONFIG.get("slides_min", 6), CONFIG.get("slides_max", 8), VIDEOS)
         photo_infos = wiki.find_photos(src["title"], post.get("image_queries", []), used_photos, 3)
         if not photo_infos:
             print(f"[atla] kamu malı fotoğraf bulunamadı: {title}")
@@ -90,7 +103,9 @@ def prepare(forced_topic: str | None = None) -> Path:
 
         day = dt.datetime.utcnow().strftime("%Y-%m-%d-%H%M")
         out = ROOT / "posts" / f"{day}-{slugify(topic)}"
-        render.render_carousel(post, photos, out, CONFIG["handle"], CONFIG["end_cta"],
+        video = find_video(topic, post)
+        cta = CONFIG["end_cta_video"] if video else CONFIG["end_cta"]
+        render.render_carousel(post, photos, out, CONFIG["handle"], cta,
                                seed=len(history) + 1)
         meta = {"topic": topic, "source": src, "photos": photo_infos, "post": post,
                 "folder": str(out.relative_to(ROOT))}
@@ -106,7 +121,12 @@ def build_caption(meta: dict, platform: str) -> str:
     post = meta["post"]
     tags = " ".join(t if t.startswith("#") else "#" + t for t in post.get("hashtags", [])[:6])
     src = f"Source: Wikipedia, \"{meta['source']['title']}\". Photos: public domain, Wikimedia Commons."
-    if platform == "facebook":
+    video = find_video(meta["topic"], post)
+    if video and platform == "facebook":
+        yt = f"We made a full video about this one: https://youtu.be/{video['id']}"
+    elif video:
+        yt = f"We made a full video about this one: \"{video['title']}\". Link in bio."
+    elif platform == "facebook":
         yt = f"More stories like this on YouTube: {CONFIG['youtube_url']}"
     else:
         yt = "More stories like this on our YouTube channel, link in bio."
@@ -119,7 +139,9 @@ def do_publish(base_url: str) -> None:
     folder = ROOT / json.loads(PENDING.read_text())["folder"]
     meta = json.loads((folder / "post.json").read_text())
     images = sorted(folder.glob("*.jpg"))
+    video = find_video(meta["topic"], meta["post"])
     result = {"topic": meta["topic"], "folder": meta["folder"],
+              "video": video["id"] if video else None,
               "photos": [p["title"] for p in meta["photos"]],
               "time": dt.datetime.utcnow().isoformat(timespec="seconds") + "Z"}
 

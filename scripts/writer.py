@@ -56,6 +56,11 @@ Also write:
 - "hashtags": 4 to 6 specific hashtags, like #logginghistory #forestry
 - "image_queries": 3 short Wikimedia Commons search phrases for historical photos of this subject
 - "claims": every factual statement you used, each as one short sentence
+- "related_video_id": the id of the video from OUR YOUTUBE VIDEOS below that is about the same
+  specific subject (same event, machine, place or job). null if none is clearly about it.
+
+OUR YOUTUBE VIDEOS:
+{videos}
 
 TOPIC: {topic}
 
@@ -66,7 +71,7 @@ SOURCE TEXT ({source_title}):
 
 Reply with JSON only, in this shape:
 {{"kicker": "", "slides": [{{"type": "cover", "headline": ""}}, {{"type": "text", "text": "", "with_photo": false}}, {{"type": "end", "text": ""}}],
- "caption": "", "hashtags": [], "image_queries": [], "claims": []}}
+ "caption": "", "hashtags": [], "image_queries": [], "claims": [], "related_video_id": null}}
 """
 
 CHECK_PROMPT = """Check a social media post against its source text.
@@ -141,9 +146,11 @@ def style_problems(post: dict) -> list[str]:
     return probs
 
 
-def write_post(topic: str, source_title: str, source: str, n_min: int = 6, n_max: int = 8) -> dict:
+def write_post(topic: str, source_title: str, source: str, n_min: int = 6, n_max: int = 8,
+               videos: list | None = None) -> dict:
+    vids = "\n".join(f"- {v['id']}: {v['title']}" for v in (videos or [])) or "(none)"
     prompt = WRITE_PROMPT.format(style=STYLE, n_min=n_min, n_max=n_max, topic=topic,
-                                 source_title=source_title, source=source)
+                                 source_title=source_title, source=source, videos=vids)
     messages = [{"role": "user", "content": prompt}]
     raw = _call(WRITER_MODEL, messages)
     post = _json(raw)
