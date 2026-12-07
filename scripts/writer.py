@@ -9,7 +9,8 @@ import requests
 
 API = "https://api.anthropic.com/v1/messages"
 WRITER_MODEL = os.environ.get("WRITER_MODEL", "claude-sonnet-5-5")
-CHECKER_MODEL = os.environ.get("CHECKER_MODEL", "claude-haiku-5-5")
+CHECKER_MODEL = os.environ.get("CHECKER_MODEL", "claude-sonnet-5-5")
+FAST_MODEL = os.environ.get("FAST_MODEL", "claude-haiku-5-5")
 
 STYLE = """
 Write like a person who has read about this and is telling a friend, not like a content machine.
@@ -76,9 +77,10 @@ Reply with JSON only, in this shape:
 
 CHECK_PROMPT = """Check a social media post against its source text.
 
-For every sentence in the post, decide if the SOURCE TEXT supports it. Small rewording is fine.
-A sentence is unsupported if it adds a name, date, number, place, quote or claim the source doesn't contain,
-or if it changes the meaning.
+For every sentence in the post, decide if the SOURCE TEXT supports it. Rewording, summarising and
+combining facts from different parts of the source are fine. Flag a sentence ONLY if it states a name,
+date, number, place, quote or event that the source does not contain, or clearly changes the meaning.
+Do not flag style, tone, or harmless connecting phrases.
 
 POST:
 {post}
@@ -100,6 +102,10 @@ Keep the same JSON shape and the same style rules. Reply with JSON only."""
 
 
 USAGE: list[dict] = []
+
+
+class SourceMismatch(RuntimeError):
+    """Metin kaynağa sadık kalmadı; bu konu atlanır."""
 
 
 class BillingError(RuntimeError):
@@ -185,7 +191,7 @@ def write_post(topic: str, source_title: str, source: str, n_min: int = 6, n_max
     raw = _call(WRITER_MODEL, messages)
     post = _json(raw)
 
-    for attempt in range(2):
+    for attempt in range(3):
         check = _json(_call(CHECKER_MODEL, [{"role": "user", "content": CHECK_PROMPT.format(
             post=post_text(post), source=source)}], 6000))
         problems = [f"- {u['sentence']} ({u.get('reason', '')})" for u in check.get("unsupported", [])]
@@ -194,11 +200,12 @@ def write_post(topic: str, source_title: str, source: str, n_min: int = 6, n_max
         if not problems:
             post["checked"] = True
             return post
+        print(f"[kontrol {attempt + 1}] düzeltilecek:\n" + "\n".join(problems))
         messages += [{"role": "assistant", "content": raw},
                      {"role": "user", "content": FIX_PROMPT.format(problems="\n".join(problems))}]
         raw = _call(WRITER_MODEL, messages)
         post = _json(raw)
-    raise RuntimeError("Gönderi iki düzeltmeden sonra da kaynakla uyuşmadı; yayınlanmadı.")
+    raise SourceMismatch("Gönderi üç düzeltmeden sonra da kaynakla uyuşmadı; yayınlanmadı.")
 
 
 TOPIC_PROMPT = """You plan posts for "American Logging Forests", a page about the history of logging
@@ -225,7 +232,7 @@ Reply with JSON only: {{"topic": "", "wikipedia_search": ""}}"""
 
 
 def video_topic(title: str, description: str = "") -> dict:
-    raw = _call(CHECKER_MODEL, [{"role": "user", "content": VIDEO_TOPIC_PROMPT.format(
+    raw = _call(FAST_MODEL, [{"role": "user", "content": VIDEO_TOPIC_PROMPT.format(
         title=title, desc=description[:1200] or "(none)")}], 2000)
     t = _json(raw)
     if not t.get("topic") or not t.get("wikipedia_search"):

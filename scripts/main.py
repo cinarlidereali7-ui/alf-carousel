@@ -34,6 +34,7 @@ VIDEOS_F = ROOT / "videos.json"
 QUEUE_F = ROOT / "video_queue.json"
 SEEN_F = ROOT / "yt_seen.json"
 SPEND_F = ROOT / "spend.json"
+SKIPPED_F = ROOT / "skipped.json"
 
 
 def load(path: Path, default):
@@ -99,7 +100,7 @@ def next_topics(history: list[dict]) -> list[tuple[str, str, str | None]]:
             rows.append((t["topic"], t["wikipedia_search"], q["id"]))
         except Exception as e:
             print(f"[youtube] video konusu çıkarılamadı: {e}")
-    used = {h["topic"].lower() for h in history}
+    used = {h["topic"].lower() for h in history} | {t.lower() for t in load(SKIPPED_F, [])}
     for line in TOPICS.read_text().splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
@@ -115,6 +116,15 @@ def next_topics(history: list[dict]) -> list[tuple[str, str, str | None]]:
                 fh.write(f"{t['topic']} | {t['wikipedia_search']}\n")
                 rows.append((t["topic"], t["wikipedia_search"], None))
     return rows
+
+
+def skip_topic(topic: str, why: str) -> None:
+    """Bu konu bir daha denenmesin (kaynak uyuşmadı, fotoğraf yok vb.)."""
+    print(f"[atla] {topic}: {why}")
+    sk = load(SKIPPED_F, [])
+    if topic not in sk:
+        sk.append(topic)
+        save_json(SKIPPED_F, sk)
 
 
 def drop_from_queue(video_id: str) -> None:
@@ -148,8 +158,14 @@ def prepare(forced_topic: str | None = None, sponsor: str | None = None) -> Path
             if teaser_id:
                 drop_from_queue(teaser_id)
             continue
-        post = writer.write_post(topic, src["title"], src["text"],
-                                 CONFIG.get("slides_min", 6), CONFIG.get("slides_max", 8), VIDEOS)
+        try:
+            post = writer.write_post(topic, src["title"], src["text"],
+                                     CONFIG.get("slides_min", 6), CONFIG.get("slides_max", 8), VIDEOS)
+        except writer.SourceMismatch as e:
+            skip_topic(topic, str(e))
+            if teaser_id:
+                drop_from_queue(teaser_id)
+            continue
         if teaser_id:
             post["related_video_id"] = teaser_id
         brand = brand_problem(post, sponsor)
@@ -158,7 +174,7 @@ def prepare(forced_topic: str | None = None, sponsor: str | None = None) -> Path
             continue
         photo_infos = wiki.find_photos(src["title"], post.get("image_queries", []), used_photos, 3)
         if not photo_infos:
-            print(f"[atla] Türkiye'de de serbest olan fotoğraf bulunamadı: {title}")
+            skip_topic(topic, "Türkiye'de de serbest olan fotoğraf bulunamadı")
             if teaser_id:
                 drop_from_queue(teaser_id)
             continue
