@@ -1,0 +1,37 @@
+[
+  {
+    "date": "2026-12-07",
+    "purpose": "prepare",
+    "model": "claude-sonnet-5-5",
+    "in": 7306,
+    "out": 3482
+  },
+  {
+    "date": "2026-12-07",
+    "purpose": "prepare",
+    "model": "claude-haiku-5-5",
+    "in": 5389,
+    "out": 1117
+  },
+  {
+    "date": "2026-12-07",
+    "purpose": "prepare",
+    "model": "claude-sonnet-5-5",
+    "in": 8972,
+    "out": 3160
+  },
+  {
+    "date": "2026-12-07",
+    "purpose": "prepare",
+    "model": "claude-haiku-5-5",
+    "in": 5390,
+    "out": 1595
+  },
+  {
+    "date": "2026-12-07",
+    "purpose": "prepare",
+    "model": "claude-sonnet-5-5",
+    "in": 10552,
+    "out": 2568
+  }
+]
