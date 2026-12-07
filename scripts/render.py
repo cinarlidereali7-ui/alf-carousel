@@ -221,7 +221,17 @@ def render_end(text, cta, source_line, idx, total, handle, seed):
     return img
 
 
-def render_carousel(post: dict, photos: list, out_dir: Path, handle: str, cta: str, seed: int = 1) -> list[Path]:
+def draw_label(img: Image.Image, text: str) -> Image.Image:
+    """Sponsorlu içerik etiketi: her kartın en üstünde, ilk bakışta okunur şerit."""
+    d = ImageDraw.Draw(img)
+    f = headline_font(34)
+    d.rectangle((0, 0, W, 64), fill=(250, 214, 64))
+    d.text((40, 12), text.upper(), font=f, fill=(20, 18, 14))
+    return img
+
+
+def render_carousel(post: dict, photos: list, out_dir: Path, handle: str, cta: str, seed: int = 1,
+                    label: str | None = None) -> list[Path]:
     """post['slides'] = [{type, ...}]. photos: PIL Image listesi (bos olabilir)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     slides = post["slides"]
@@ -241,6 +251,8 @@ def render_carousel(post: dict, photos: list, out_dir: Path, handle: str, cta: s
                 ph = photo_cycle[p_i % len(photo_cycle)]
                 p_i += 1
             img = render_text(s["text"], i, total, handle, s.get("kicker", ""), ph, seed + i)
+        if label:
+            img = draw_label(img.convert("RGB"), label)
         p = out_dir / f"{i:02d}.jpg"
         img.convert("RGB").save(p, "JPEG", quality=90, optimize=True, progressive=True)
         paths.append(p)

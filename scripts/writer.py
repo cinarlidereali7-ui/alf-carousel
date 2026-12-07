@@ -99,6 +99,13 @@ Rewrite the post so every sentence is supported by the SOURCE TEXT. Drop a slide
 Keep the same JSON shape and the same style rules. Reply with JSON only."""
 
 
+USAGE: list[dict] = []
+
+
+class BillingError(RuntimeError):
+    """Claude Console bakiyesi bitti ya da faturalama sorunu var."""
+
+
 def _call(model: str, messages: list[dict], max_tokens: int = 12000) -> str:
     r = requests.post(API, headers={
         "x-api-key": os.environ["ANTHROPIC_API_KEY"],
@@ -106,8 +113,12 @@ def _call(model: str, messages: list[dict], max_tokens: int = 12000) -> str:
         "content-type": "application/json",
     }, json={"model": model, "max_tokens": max_tokens, "messages": messages}, timeout=300)
     if r.status_code >= 400:
+        if re.search(r"credit balance|billing|insufficient|quota", r.text, re.I):
+            raise BillingError(f"Claude API bakiye/faturalama hatası {r.status_code}: {r.text[:300]}")
         raise RuntimeError(f"Claude API {r.status_code}: {r.text[:500]}")
     data = r.json()
+    u = data.get("usage", {})
+    USAGE.append({"model": model, "in": u.get("input_tokens", 0), "out": u.get("output_tokens", 0)})
     text = "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
     if not text.strip():
         kinds = [b.get("type") for b in data.get("content", [])]
@@ -136,6 +147,25 @@ def post_text(post: dict) -> str:
     return "\n".join(parts)
 
 
+def _words(t: str) -> list[str]:
+    return re.findall(r"[a-z0-9']+", t.lower())
+
+
+def verbatim_problems(post: dict, source: str, n: int = 8) -> list[str]:
+    """Kaynaktan n kelime ve üstü birebir kopya var mı? Telif için metni kendi cümlelerimizle yazıyoruz."""
+    src = _words(source)
+    grams = {" ".join(src[i:i + n]) for i in range(len(src) - n + 1)}
+    out = []
+    for s in post["slides"] + [{"text": post.get("caption", "")}]:
+        w = _words(s.get("headline") or s.get("text", ""))
+        for i in range(len(w) - n + 1):
+            g = " ".join(w[i:i + n])
+            if g in grams:
+                out.append(f"copied word for word from the source, rewrite in your own words: \"{g}...\"")
+                break
+    return out
+
+
 def style_problems(post: dict) -> list[str]:
     txt = post_text(post)
     probs = [f"banned phrase: {m.group(0)}" for m in BANNED.finditer(txt)]
@@ -160,6 +190,7 @@ def write_post(topic: str, source_title: str, source: str, n_min: int = 6, n_max
             post=post_text(post), source=source)}], 6000))
         problems = [f"- {u['sentence']} ({u.get('reason', '')})" for u in check.get("unsupported", [])]
         problems += [f"- style: {p}" for p in style_problems(post)]
+        problems += [f"- {p}" for p in verbatim_problems(post, source)]
         if not problems:
             post["checked"] = True
             return post
@@ -182,3 +213,21 @@ def suggest_topics(used: list[str], k: int = 10) -> list[dict]:
     raw = _call(WRITER_MODEL, [{"role": "user", "content": TOPIC_PROMPT.format(
         used="\n".join(f"- {u}" for u in used[-200:]) or "(none)", k=k)}], 6000)
     return _json(raw)["topics"]
+
+
+VIDEO_TOPIC_PROMPT = """A new video was published on our YouTube channel about the history of logging.
+Title: {title}
+Description: {desc}
+
+What specific subject is this video about (an event, machine, place, job or practice)?
+Give a short topic name and the best English Wikipedia search phrase to find an article about it.
+Reply with JSON only: {{"topic": "", "wikipedia_search": ""}}"""
+
+
+def video_topic(title: str, description: str = "") -> dict:
+    raw = _call(CHECKER_MODEL, [{"role": "user", "content": VIDEO_TOPIC_PROMPT.format(
+        title=title, desc=description[:1200] or "(none)")}], 2000)
+    t = _json(raw)
+    if not t.get("topic") or not t.get("wikipedia_search"):
+        raise ValueError("konu bulunamadı")
+    return t
