@@ -56,8 +56,8 @@ jobs:
       - name: Gönderiyi hazırla
         if: env.MODE != 'check'
         run: |
-          if [ -f pending.json ]; then
-            echo "Önceki çalışmadan bekleyen gönderi var, o kullanılacak."
+          if [ "$MODE" = "publish" ] && [ -f pending.json ]; then
+            echo "Önceki denemeden bekleyen gönderi var, o yayınlanacak."
           else
             python scripts/main.py prepare --topic "${{ github.event.inputs.topic }}"
           fi
