@@ -1,7 +1,8 @@
 {
   "handle": "@americanloggingforests",
-  "end_cta": "Full stories on YouTube: American Logging Forests",
+  "end_cta": "More stories on YouTube: American Logging Forests",
   "youtube_url": "https://www.youtube.com/@AmericanLoggingForests",
   "slides_min": 6,
-  "slides_max": 8
+  "slides_max": 8,
+  "end_cta_video": "Full story on YouTube: American Logging Forests"
 }

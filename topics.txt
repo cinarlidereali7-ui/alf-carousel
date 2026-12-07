@@ -1,5 +1,6 @@
 # Konu | Wikipedia arama terimi
 # Liste bitince sistem Claude'a yeni konular önerdirip buraya ekler.
+# Önce YouTube videosu olan konular gelir; paylaşım o videoya link verir.
 Discovery Tree | Discovery Tree
 Skid Road in Seattle | Skid Row Seattle Yesler Way skid road
 Steam donkey | Steam donkey
@@ -11,17 +12,29 @@ Log flume | Log flume
 Spar tree and the high climber | Spar tree
 Springboard felling | Springboard (logging)
 Crosscut saw | Crosscut saw
+Cass Scenic Railroad | Cass Scenic Railroad State Park
+Mother of the Forest | Mother of the Forest
+Spruce Production Division | Spruce Production Division
+Andreas Stihl and the first chainsaws | Andreas Stihl
+History of the chainsaw | Chainsaw
+Yarder and cable logging | Yarder
+Pacific Lumber Company | Pacific Lumber Company
+Timber rafting | Timber rafting
+Smokejumpers | Smokejumper
+Fire lookout towers | Fire lookout tower
+Balloon logging | Balloon logging
+Whistle punk | Whistle punk
+Doghole ports | Doghole port
+Timber cruising | Timber cruise
+Wanigan | Wanigan
 Peavey | Peavey
 Lombard Steam Log Hauler | Lombard Steam Log Hauler
 Logging railroad | Logging railroad
-Cass Scenic Railroad | Cass Scenic Railroad State Park
-Mother of the Forest | Mother of the Forest
 Converse Basin | Converse Basin
 Great Fire of 1910 | Great Fire of 1910
 Peshtigo fire | Peshtigo fire
 Great Hinckley Fire | Great Hinckley Fire
 Tillamook Burn | Tillamook Burn
-Spruce Production Division | Spruce Production Division
 Everett massacre | Everett massacre
 Civilian Conservation Corps in the forests | Civilian Conservation Corps
 Biltmore Forest School | Biltmore Forest School
@@ -30,13 +43,8 @@ Founding of the U.S. Forest Service | United States Forest Service
 Smokey Bear | Smokey Bear
 Paul Bunyan | Paul Bunyan
 Log rolling | Log rolling
-Andreas Stihl and the first chainsaws | Andreas Stihl
-History of the chainsaw | Chainsaw
 Feller buncher | Feller buncher
 Skidder | Skidder
-Yarder and cable logging | Yarder
 Lumberjack | Lumberjack
 Weyerhaeuser | Weyerhaeuser
-Pacific Lumber Company | Pacific Lumber Company
 Lumber era in Michigan | Michigan lumber era white pine
-Timber rafting | Timber rafting
