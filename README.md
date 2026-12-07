@@ -20,7 +20,7 @@ Facebook sayfası ile Instagram hesabına paylaşır.
   kullanılır (FSEK m.27): fotoğrafçısı 70+ yıl önce ölmüş (Commons "PD-old" kategorisi), ya da 1885 ve öncesi,
   ya da fotoğrafçısı bilinmeyen ve 1925 ve öncesi. "ABD'de kamu malı" tek başına yetmez. Fotoğrafçı adı biliniyorsa
   her gönderide yazılır (manevi hak). Her fotoğrafın gerekçesi post.json içinde `basis` alanında durur.
-- **Metin:** Wikipedia'dan kendi cümlelerimizle yazılır. 8 kelime ve üstü birebir kopya varsa gönderi yeniden yazılır,
+- **Metin:** Wikipedia'dan kendi cümlelerimizle yazılır. 10 kelime ve üstü birebir kopya varsa gönderi yeniden yazılır,
   düzelmezse yayınlanmaz. Kaynak "Wikipedia (CC BY-SA)" olarak belirtilir.
 - **Reklam (Ticari Reklam Yönetmeliği m.23/A, 1 Ağustos 2026):** Para, ürün, indirim, komisyon ya da davet karşılığı
   yapılan HER paylaşım, workflow'u elle çalıştırırken `sponsor` alanına marka adı yazılarak yapılır. Sistem o zaman
