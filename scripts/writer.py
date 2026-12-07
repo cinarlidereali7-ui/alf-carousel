@@ -94,15 +94,21 @@ Rewrite the post so every sentence is supported by the SOURCE TEXT. Drop a slide
 Keep the same JSON shape and the same style rules. Reply with JSON only."""
 
 
-def _call(model: str, messages: list[dict], max_tokens: int = 3000) -> str:
+def _call(model: str, messages: list[dict], max_tokens: int = 12000) -> str:
     r = requests.post(API, headers={
         "x-api-key": os.environ["ANTHROPIC_API_KEY"],
         "anthropic-version": "2023-06-01",
         "content-type": "application/json",
-    }, json={"model": model, "max_tokens": max_tokens, "messages": messages}, timeout=180)
+    }, json={"model": model, "max_tokens": max_tokens, "messages": messages}, timeout=300)
     if r.status_code >= 400:
         raise RuntimeError(f"Claude API {r.status_code}: {r.text[:500]}")
-    return "".join(b.get("text", "") for b in r.json()["content"] if b.get("type") == "text")
+    data = r.json()
+    text = "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
+    if not text.strip():
+        kinds = [b.get("type") for b in data.get("content", [])]
+        raise RuntimeError(f"Claude boş yanıt döndü: stop_reason={data.get('stop_reason')} "
+                           f"bloklar={kinds} usage={data.get('usage')}")
+    return text
 
 
 def _json(text: str) -> dict:
@@ -144,7 +150,7 @@ def write_post(topic: str, source_title: str, source: str, n_min: int = 6, n_max
 
     for attempt in range(2):
         check = _json(_call(CHECKER_MODEL, [{"role": "user", "content": CHECK_PROMPT.format(
-            post=post_text(post), source=source)}], 1500))
+            post=post_text(post), source=source)}], 6000))
         problems = [f"- {u['sentence']} ({u.get('reason', '')})" for u in check.get("unsupported", [])]
         problems += [f"- style: {p}" for p in style_problems(post)]
         if not problems:
@@ -167,5 +173,5 @@ has its own English Wikipedia article. Reply with JSON only: {{"topics": [{{"top
 
 def suggest_topics(used: list[str], k: int = 10) -> list[dict]:
     raw = _call(WRITER_MODEL, [{"role": "user", "content": TOPIC_PROMPT.format(
-        used="\n".join(f"- {u}" for u in used[-200:]) or "(none)", k=k)}], 1500)
+        used="\n".join(f"- {u}" for u in used[-200:]) or "(none)", k=k)}], 6000)
     return _json(raw)["topics"]
