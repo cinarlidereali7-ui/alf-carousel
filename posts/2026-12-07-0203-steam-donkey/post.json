@@ -1,0 +1,125 @@
+{
+  "topic": "Steam donkey",
+  "source": {
+    "title": "Steam donkey",
+    "url": "https://en.wikipedia.org/wiki/Steam_donkey"
+  },
+  "photos": [
+    {
+      "title": "File:Converse-Basin-Chute-and-Steam-Donkey.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Converse-Basin-Chute-and-Steam-Donkey.jpg/1920px-Converse-Basin-Chute-and-Steam-Donkey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Converse-Basin-Chute-and-Steam-Donkey.jpg",
+      "license": "Public domain",
+      "basis": "author died 70+ years ago (Commons PD-old category)",
+      "year": 1894,
+      "author": "Harold G. Schutt Collection",
+      "credit": "Johnston, Hank (1966). They Felled the Redwoods: A Saga of Rails and Flumes in the High Sierra. Fish Camp, California: S"
+    },
+    {
+      "title": "File:Dolbeer Single-spool Donkey Rig.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Dolbeer_Single-spool_Donkey_Rig.jpg/1920px-Dolbeer_Single-spool_Donkey_Rig.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Dolbeer_Single-spool_Donkey_Rig.jpg",
+      "license": "Public domain",
+      "basis": "author died 70+ years ago (Commons PD-old category)",
+      "year": 1881,
+      "author": "Madera Sugar Pine",
+      "credit": "Johnston, Hank (1968). Thunder in the Mountains: The Life and Times of Madera Sugar Pine. Trans-Anglo Books. ISBN 0-8704"
+    },
+    {
+      "title": "File:Donkey Engines on Incline Tramway.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Donkey_Engines_on_Incline_Tramway.jpg/1920px-Donkey_Engines_on_Incline_Tramway.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Donkey_Engines_on_Incline_Tramway.jpg",
+      "license": "Public domain",
+      "basis": "author died 70+ years ago (Commons PD-old category)",
+      "year": 1894,
+      "author": "Harold G. Schutt Collection",
+      "credit": "Johnston, Hank (1966). They Felled the Redwoods: A Saga of Rails and Flumes in the High Sierra. Fish Camp, California: S"
+    }
+  ],
+  "post": {
+    "kicker": "Eureka, California · 1881",
+    "slides": [
+      {
+        "type": "cover",
+        "headline": "The Logging Engine That Dragged Itself Overland"
+      },
+      {
+        "type": "text",
+        "text": "In August 1881, John Dolbeer came up with the logging engine in Eureka, California. He was one of the founding partners of the Dolbeer and Carson Lumber Company there. The patent came through on April 18, 1882, numbered 256553.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "His first model used a manila rope about 150 feet long and 4.5 inches across. The rope took several turns around a gypsy head, which is an upright spool, and the far end was tied onto a log.",
+        "with_photo": true
+      },
+      {
+        "type": "text",
+        "text": "Before the steam donkey, trees too big to move got left behind. Now they could be hauled out, so more lumber got cut. Animal power had also limited logging in hot or cold weather, and the engine got around that.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "The name goes back to sailing ships, where a donkey engine was a small extra engine. Crews used it to load and unload cargo, hoist the bigger sails, or run pumps. Plenty of cable-logging terms came from 19th-century merchant sailing as well.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "A logging donkey was a boiler and a steam engine hooked to a winch, all on a sled. To move, it ran its cable to a tree or stump and dragged itself to the next spot. In the simplest setup, a line horse carried the cable out to the log.",
+        "with_photo": true
+      },
+      {
+        "type": "text",
+        "text": "From about 1920 the engineer was called a donkey puncher. In later years he sat too far from the line to be heard, so crews used whistle codes much like those on tugboats. The whistle punk stood where he could see the choker setters. Mistakes were often fatal.",
+        "with_photo": false
+      },
+      {
+        "type": "end",
+        "text": "Fort Humboldt State Historic Park in Eureka keeps a working steam donkey and runs it now and then. At McLean Mill in Port Alberni, British Columbia, the donkey there is the only one operating commercially in North America."
+      }
+    ],
+    "caption": "John Dolbeer invented the logging engine in Eureka, California, in August 1881. His first model hauled with a manila rope 150 feet long, wound around an upright spool. The name came from small helper engines on sailing ships, and a good many of the old machines still sit abandoned in the woods.",
+    "hashtags": [
+      "#logginghistory",
+      "#steamdonkey",
+      "#forestryhistory",
+      "#donkeyengine",
+      "#Eureka",
+      "#vintagemachinery"
+    ],
+    "image_queries": [
+      "steam donkey logging",
+      "donkey engine yarder logging",
+      "Dolbeer steam donkey Eureka"
+    ],
+    "claims": [
+      "A steam donkey is a steam-powered winch.",
+      "John Dolbeer was one of the founding partners of the Dolbeer and Carson Lumber Company in Eureka, California.",
+      "Dolbeer invented the logging engine in Eureka in August 1881.",
+      "The patent, number 256553, was issued on April 18, 1882.",
+      "Dolbeer's first model used a manila rope about 150 feet long and 4.5 inches thick.",
+      "The rope went several times around a gypsy head, an upright spool, with its far end attached to a log.",
+      "The steam donkey increased lumber production because trees too large to move before could now be transported.",
+      "Steam donkeys made logging possible in hot or cold weather, which animal power had not allowed.",
+      "The name comes from sailing ships, where a donkey engine was a small secondary engine.",
+      "On ships the donkey engine loaded and unloaded cargo, raised larger sails with small crews, or powered pumps.",
+      "Much cable-logging terminology came from 19th-century merchant sailing.",
+      "A logging donkey was a steam boiler and engine connected to a winch on a sled.",
+      "A donkey moved by attaching its cable to a tree, stump or other anchor and dragging itself overland.",
+      "In the simplest setup a line horse carried the cable out to the log.",
+      "The engineer has been called a donkey puncher since about 1920.",
+      "Later the donkey puncher was too far from the line for verbal communication, so whistle codes similar to tugboat codes were developed.",
+      "The whistle punk stood where he could see the choker setters.",
+      "Mistakes in the process were often fatal.",
+      "A functioning steam donkey is on display and occasionally operated at Fort Humboldt State Historic Park in Eureka.",
+      "The steam donkey at McLean Mill National Historic Site in Port Alberni, British Columbia, is the only commercially operating steam donkey in North America.",
+      "Many steam donkeys still sit abandoned in the forests."
+    ],
+    "related_video_id": "VMHM_W75RE0",
+    "checked": true,
+    "source_line": "Text source: Wikipedia, \"Steam donkey\" (CC BY-SA). Photos: Harold G. Schutt Collection, Madera Sugar Pine, public domain, via Wikimedia Commons."
+  },
+  "folder": "posts/2026-12-07-0203-steam-donkey",
+  "teaser": false,
+  "sponsor": null
+}
