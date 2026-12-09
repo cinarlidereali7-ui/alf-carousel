@@ -136,8 +136,22 @@ def next_item(items: list[dict]) -> dict | None:
     return None
 
 
+def hours_since_last(items: list[dict]) -> float | None:
+    times = [datetime.strptime(i["posted"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+             for i in items if i.get("posted")]
+    if not times:
+        return None
+    return (datetime.now(timezone.utc) - max(times)).total_seconds() / 3600
+
+
 def cmd_next() -> int:
     items = load()
+    # Tatyana'nın takvimi: iki günde bir Short. Elle çalıştırmada (FORCE=1) bu bekleme atlanır.
+    min_hours = float(os.environ.get("REELS_MIN_HOURS", "44"))
+    h = hours_since_last(items)
+    if os.environ.get("FORCE") != "1" and h is not None and h < min_hours:
+        print(f"Son Reels {h:.0f} saat önce paylaşıldı, {min_hours:.0f} saat dolmadan yenisi paylaşılmaz.")
+        return 0
     it = next_item(items)
     if not it:
         print("Paylaşılacak Short yok (sıra boş ya da dosyası yüklenmemiş).")
