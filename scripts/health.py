@@ -143,6 +143,11 @@ def main() -> None:
             if l.strip() and not l.startswith("#") and l.split("|")[0].strip().lower() not in used_topics]
     queue = load("video_queue.json", [])
     lines.append(f"- Sırada bekleyen konu: {len(left)}, tanıtılacak yeni video: {len(queue)}")
+    shorts = load("shorts.json", [])
+    waiting = [s for s in shorts if not s.get("posted")]
+    lines.append(f"- Reels sırasında bekleyen Short: {len(waiting)}")
+    if os.environ.get("AUTOPOST") == "true" and shorts and not waiting:
+        problems.append("Reels sırası boş. Tatyana'dan yeni Short'ları iste ve sisteme ekle.")
     try:
         vids = youtube.latest_videos(CONFIG["channel_id"])
         lines.append(f"- YouTube akışı okunuyor, son video: {vids[0]['title'] if vids else '-'}")

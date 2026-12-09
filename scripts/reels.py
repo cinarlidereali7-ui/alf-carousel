@@ -1,0 +1,181 @@
+"""Kanalın kendi Shorts videolarını Instagram Reels ve Facebook Reels olarak paylaş.
+
+Videolar shorts/ klasöründe durur. GitHub'ın tarayıcıdan yükleme sınırı yüzünden
+büyük dosyalar parçalı yüklenebilir: shorts/ID.mp4.part00, .part01 ... Bu betik
+parçaları birleştirir.
+
+Sıra shorts.json dosyasındadır. Her kayıt:
+  {"id": YouTube Short ID, "file": "shorts/ID.mp4", "long_id": uzun videonun ID'si,
+   "long_title": uzun videonun adı, "description": Short açıklaması,
+   "facebook_id": null, "instagram_id": null, "posted": null}
+
+Kullanım:
+  python scripts/reels.py next      # sıradaki Short'u paylaş
+  python scripts/reels.py status    # sırayı göster
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+import tempfile
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import requests
+
+sys.path.insert(0, str(Path(__file__).parent))
+from publish import G, _check, _token  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+QUEUE = ROOT / "shorts.json"
+
+
+def load() -> list[dict]:
+    return json.loads(QUEUE.read_text(encoding="utf-8")) if QUEUE.exists() else []
+
+
+def save(items: list[dict]) -> None:
+    QUEUE.write_text(json.dumps(items, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def video_path(item: dict) -> Path | None:
+    """Dosya tek parçaysa onu, parçalıysa birleştirilmiş geçici kopyayı döndür."""
+    f = ROOT / item["file"]
+    if f.exists():
+        return f
+    parts = sorted(f.parent.glob(f.name + ".part*"))
+    if not parts:
+        return None
+    out = Path(tempfile.gettempdir()) / f.name
+    with open(out, "wb") as w:
+        for p in parts:
+            w.write(p.read_bytes())
+    return out
+
+
+def caption(item: dict, platform: str) -> str:
+    """Short'un kendi açıklaması kullanılır (Tatyana'nın yazdığı metin).
+    "Full story: ..." satırına Facebook'ta link eklenir, Instagram'da bio'ya yönlendirilir."""
+    text = item["description"].strip()
+    text = re.sub(r"[ \t]*#shorts\b", "", text, flags=re.I)  # YouTube'a özel etiket
+    long_id = item.get("long_id")
+    if long_id:
+        link = f"https://youtu.be/{long_id}"
+        if platform == "facebook":
+            new = rf"\g<0>\n{link}"
+        else:
+            new = r"\g<0> (link in bio)"
+        text, n = re.subn(r"^Full story:.*$", new, text, count=1, flags=re.M)
+        if n == 0:
+            extra = link if platform == "facebook" else "Link in bio."
+            text += f"\n\nFull story on our YouTube channel: {extra}"
+    return text
+
+
+def _upload_bytes(url: str, path: Path) -> dict:
+    size = path.stat().st_size
+    with open(path, "rb") as fh:
+        r = requests.post(url, data=fh, timeout=600, headers={
+            "Authorization": f"OAuth {_token()}", "offset": "0", "file_size": str(size)})
+    return _check(r)
+
+
+def publish_instagram_reel(ig_user_id: str, path: Path, text: str) -> str:
+    r = requests.post(f"{G}/{ig_user_id}/media", data={
+        "media_type": "REELS", "upload_type": "resumable", "caption": text,
+        "share_to_feed": "true", "access_token": _token()}, timeout=120)
+    data = _check(r)
+    cid = data["id"]
+    upload_url = data.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{G.rsplit('/', 1)[1]}/{cid}"
+    _upload_bytes(upload_url, path)
+    t0 = time.time()
+    while time.time() - t0 < 900:
+        st = _check(requests.get(f"{G}/{cid}", params={
+            "fields": "status_code,status", "access_token": _token()}, timeout=60))
+        if st.get("status_code") == "FINISHED":
+            break
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram Reels işlenemedi: {st}")
+        time.sleep(10)
+    else:
+        raise RuntimeError("Instagram Reels 15 dakikada işlenmedi")
+    r = requests.post(f"{G}/{ig_user_id}/media_publish", data={
+        "creation_id": cid, "access_token": _token()}, timeout=120)
+    return _check(r)["id"]
+
+
+def publish_facebook_reel(page_id: str, path: Path, text: str) -> str:
+    r = requests.post(f"{G}/{page_id}/video_reels", data={
+        "upload_phase": "start", "access_token": _token()}, timeout=120)
+    data = _check(r)
+    vid = data["video_id"]
+    upload_url = data.get("upload_url") or f"https://rupload.facebook.com/video-upload/{G.rsplit('/', 1)[1]}/{vid}"
+    _upload_bytes(upload_url, path)
+    r = requests.post(f"{G}/{page_id}/video_reels", data={
+        "upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
+        "description": text, "access_token": _token()}, timeout=120)
+    _check(r)
+    return vid
+
+
+def next_item(items: list[dict]) -> dict | None:
+    for it in items:
+        if not it.get("posted") and video_path(it):
+            return it
+    return None
+
+
+def cmd_next() -> int:
+    items = load()
+    it = next_item(items)
+    if not it:
+        print("Paylaşılacak Short yok (sıra boş ya da dosyası yüklenmemiş).")
+        return 0
+    path = video_path(it)
+    mb = path.stat().st_size / 1e6
+    print(f"Paylaşılıyor: {it['id']} ({mb:.1f} MB)")
+    errors = []
+    fb_on = os.environ.get("PUBLISH_FACEBOOK", "1") == "1"
+    ig_on = os.environ.get("PUBLISH_INSTAGRAM", "1") == "1"
+    # Bir platform önceki denemede başarılıysa tekrar paylaşma.
+    if ig_on and not it.get("instagram_id"):
+        try:
+            it["instagram_id"] = publish_instagram_reel(os.environ["IG_USER_ID"], path, caption(it, "instagram"))
+            print("Instagram Reels:", it["instagram_id"])
+        except Exception as e:
+            errors.append(f"Instagram: {e}")
+        save(items)
+    if fb_on and not it.get("facebook_id"):
+        try:
+            it["facebook_id"] = publish_facebook_reel(os.environ["FB_PAGE_ID"], path, caption(it, "facebook"))
+            print("Facebook Reels:", it["facebook_id"])
+        except Exception as e:
+            errors.append(f"Facebook: {e}")
+        save(items)
+    if (not ig_on or it.get("instagram_id")) and (not fb_on or it.get("facebook_id")):
+        it["posted"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        save(items)
+    if errors:
+        raise RuntimeError("; ".join(errors))
+    return 0
+
+
+def cmd_status() -> int:
+    for it in load():
+        state = it.get("posted") or ("dosya yok" if not video_path(it) else "sırada")
+        print(f"{it['id']}  {state}  {it.get('long_title', '')}")
+    print("\nÖrnek Instagram açıklaması:\n")
+    items = load()
+    if items:
+        print(caption(items[0], "instagram"))
+        print("\nÖrnek Facebook açıklaması:\n")
+        print(caption(items[0], "facebook"))
+    return 0
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
+    sys.exit({"next": cmd_next, "status": cmd_status}[cmd]())
