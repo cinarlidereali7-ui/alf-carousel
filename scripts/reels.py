@@ -72,6 +72,9 @@ def caption(item: dict, platform: str) -> str:
         if n == 0:
             extra = link if platform == "facebook" else "Link in bio."
             text += f"\n\nFull story on our YouTube channel: {extra}"
+    if item.get("ai_visuals", True):
+        # Meta, gerçekçi yapay zekâ görsellerinde etiket istiyor (2 Aralık 2026'dan beri).
+        text += "\n\nSome scenes in this video were made with AI."
     return text
 
 
@@ -83,10 +86,15 @@ def _upload_bytes(url: str, path: Path) -> dict:
     return _check(r)
 
 
-def publish_instagram_reel(ig_user_id: str, path: Path, text: str) -> str:
-    r = requests.post(f"{G}/{ig_user_id}/media", data={
-        "media_type": "REELS", "upload_type": "resumable", "caption": text,
-        "share_to_feed": "true", "access_token": _token()}, timeout=120)
+def publish_instagram_reel(ig_user_id: str, path: Path, text: str, ai: bool = True) -> str:
+    base = {"media_type": "REELS", "upload_type": "resumable", "caption": text,
+            "share_to_feed": "true", "access_token": _token()}
+    r = requests.post(f"{G}/{ig_user_id}/media", data={**base, "is_ai_generated": "true"} if ai else base,
+                      timeout=120)
+    if ai and r.status_code >= 400 and "is_ai_generated" in r.text:
+        # Alan bu hesapta desteklenmiyorsa etiketsiz dene; açıklamadaki AI notu yine durur.
+        print("Uyarı: is_ai_generated kabul edilmedi, açıklamadaki AI notuyla devam ediliyor.")
+        r = requests.post(f"{G}/{ig_user_id}/media", data=base, timeout=120)
     data = _check(r)
     cid = data["id"]
     upload_url = data.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{G.rsplit('/', 1)[1]}/{cid}"
@@ -143,7 +151,8 @@ def cmd_next() -> int:
     # Bir platform önceki denemede başarılıysa tekrar paylaşma.
     if ig_on and not it.get("instagram_id"):
         try:
-            it["instagram_id"] = publish_instagram_reel(os.environ["IG_USER_ID"], path, caption(it, "instagram"))
+            it["instagram_id"] = publish_instagram_reel(os.environ["IG_USER_ID"], path, caption(it, "instagram"),
+                                                       ai=it.get("ai_visuals", True))
             print("Instagram Reels:", it["instagram_id"])
         except Exception as e:
             errors.append(f"Instagram: {e}")
