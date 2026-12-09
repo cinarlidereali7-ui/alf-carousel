@@ -1,0 +1,72 @@
+name: Reels paylas
+
+on:
+  schedule:
+    # İki günde bir, 17:31 UTC (Türkiye 20:31, ABD Doğu 12:31)
+    - cron: "31 17 */2 * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "status = sadece sırayı göster, publish = sıradaki Short'u paylaş"
+        required: true
+        default: status
+        type: choice
+        options: [status, publish]
+
+concurrency:
+  group: post
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  reels:
+    if: github.event_name == 'workflow_dispatch' || vars.AUTOPOST == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PUBLISH_FACEBOOK: ${{ vars.PUBLISH_FACEBOOK || '1' }}
+      PUBLISH_INSTAGRAM: ${{ vars.PUBLISH_INSTAGRAM || '1' }}
+      MODE: ${{ github.event.inputs.mode || 'publish' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      - name: Sırayı göster
+        run: python scripts/reels.py status
+
+      - name: Sıradaki Short'u paylaş
+        if: env.MODE == 'publish'
+        run: python scripts/reels.py next
+
+      - name: Kaydı güncelle
+        if: always() && env.MODE == 'publish'
+        run: |
+          git config user.name "alf-bot"
+          git config user.email "alf-bot@users.noreply.github.com"
+          git add shorts.json
+          git commit -m "Reels kaydı" || echo "değişiklik yok"
+          git pull --rebase || true
+          git push || true
+
+      - name: Hata olursa uyarı aç
+        if: failure()
+        run: |
+          python - <<'EOF'
+          import os, sys
+          sys.path.insert(0, "scripts")
+          import alerts
+          run = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+          alerts.open_issue("ALF: Reels paylaşımı başarısız oldu",
+                            f"Çalışma kaydı: {run}\n\nKırmızı adımın çıktısına bak, Claude'a göster.")
+          EOF
