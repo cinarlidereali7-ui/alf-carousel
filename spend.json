@@ -138,5 +138,19 @@
     "model": "claude-sonnet-5-5",
     "in": 5397,
     "out": 526
+  },
+  {
+    "date": "2026-12-09",
+    "purpose": "prepare",
+    "model": "claude-sonnet-5-5",
+    "in": 3809,
+    "out": 4816
+  },
+  {
+    "date": "2026-12-09",
+    "purpose": "prepare",
+    "model": "claude-sonnet-5-5",
+    "in": 2041,
+    "out": 574
   }
 ]

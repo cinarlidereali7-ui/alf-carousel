@@ -1,0 +1,126 @@
+{
+  "topic": "Big wheels logging",
+  "source": {
+    "title": "Horse logging",
+    "url": "https://en.wikipedia.org/wiki/Horse_logging"
+  },
+  "photos": [
+    {
+      "title": "File:Logging wheels 1915.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Logging_wheels_1915.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Logging_wheels_1915.jpg",
+      "license": "Public domain",
+      "basis": "anonymous, published 1915; FSEK 70 years from publication has passed",
+      "year": 1915,
+      "author": "",
+      "credit": "Hendrick family photos"
+    },
+    {
+      "title": "File:Bringing logs in to the mill (I0002370).tif",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Bringing_logs_in_to_the_mill_%28I0002370%29.tif/lossy-page1-1920px-Bringing_logs_in_to_the_mill_%28I0002370%29.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Bringing_logs_in_to_the_mill_(I0002370).tif",
+      "license": "Public domain",
+      "basis": "anonymous, published 1900; FSEK 70 years from publication has passed",
+      "year": 1900,
+      "author": "",
+      "credit": "All images from the William Hampden Tener fonds were uploaded as part of the Archives of Ontario’s GLAM Wiki project."
+    },
+    {
+      "title": "File:Clyne Valley (Swansea), once a hive of industrial activity where you'd find coal mines, brick works and logging operations — all of which were rail connected.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Clyne_Valley_%28Swansea%29%2C_once_a_hive_of_industrial_activity_where_you%27d_find_coal_mines%2C_brick_works_and_logging_operations_%E2%80%94_all_of_which_were_rail_connected.jpg/1920px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Clyne_Valley_(Swansea),_once_a_hive_of_industrial_activity_where_you%27d_find_coal_mines,_brick_works_and_logging_operations_%E2%80%94_all_of_which_were_rail_connected.jpg",
+      "license": "Public domain",
+      "basis": "author died 70+ years ago (Commons PD-old category)",
+      "year": 1910,
+      "author": "",
+      "credit": "https://www.facebook.com/photo/?fbid=122144695616045489"
+    }
+  ],
+  "post": {
+    "kicker": "Michigan · 1870s",
+    "slides": [
+      {
+        "type": "cover",
+        "headline": "Logging Wheels Up to Ten Feet Tall"
+      },
+      {
+        "type": "text",
+        "text": "Skidding is the job of getting a log from the cutting site to the loading spot. The plainest way was to hitch a chain to it and drag it along the ground. That got hard with heavy logs or with rough, soft ground, so a lot of the work waited for winter, when frozen ground and iced roads helped.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "Some crews slid big logs on sledges. Others used wagons with four to eight wheels, which meant getting the whole log up onto the bed. Two-wheeled rigs changed that, since they only raised the front end and let the back end drag. With those, logging could go on all year.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "The earliest bummers were low carts on small wheels, with the front end of the log resting on top. The next step came from hanging the log under the axle on a chain. The simplest rigs of that kind were called logging arches.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "The high-wheel, also called the big-wheel, was invented in Michigan in the 1870s. Its wheels ran 6 to 10 feet across, and a special cam held the lift chain. Horses backed the wheels so they straddled the front end of a log, then they were unhitched.",
+        "with_photo": true
+      },
+      {
+        "type": "text",
+        "text": "Once the horses were unhitched, the rig tipped. The pole rose into the air and the cams came down toward the log, and the chains were wrapped around it. Pulling the pole back down to rehitch the team tightened those chains and raised the front of the log off the ground.",
+        "with_photo": true
+      },
+      {
+        "type": "text",
+        "text": "Wheels kept getting bigger as the high-wheel spread, and brakes came along to cut down on accidents. One design lifted the log only while the horses pulled. Going downhill, a log creeping toward the team would lower itself and slow down. That kind was a slip-tongue, and the plain kind was a stiff-tongue.",
+        "with_photo": false
+      },
+      {
+        "type": "end",
+        "text": "Bigger wheels pulled easier and took larger trunks. A team could haul logs 12 to 100 feet long, 1,000 to 2,000 board feet in one load. By 1920, mechanical skidders were doing that pulling in the US.",
+        "with_photo": false
+      }
+    ],
+    "caption": "In the 1870s, a logging rig with wheels six to ten feet across came out of Michigan. Horses backed it over the front end of a log, and a chain and cam lifted that end off the ground. A team could then haul logs up to 100 feet long. Mechanical skidders took over the job in the US by 1920.",
+    "hashtags": [
+      "#logginghistory",
+      "#horselogging",
+      "#bigwheellogging",
+      "#michiganhistory",
+      "#forestry",
+      "#lumberjack"
+    ],
+    "image_queries": [
+      "big wheels logging Michigan",
+      "high-wheel log cart horses",
+      "horse logging skidding historical"
+    ],
+    "claims": [
+      "Skidding means moving logs from the cutting site to the loading site.",
+      "The simplest skidding method was dragging logs on the ground with a chain.",
+      "Ground-skidding was harder with heavy logs and with rough or soft ground.",
+      "Much logging was done in winter when the ground was frozen and roads iced over.",
+      "Sledges were used to move large logs.",
+      "Four, six or eight wheeled wagons required lifting logs completely onto the wagon.",
+      "Two-wheeled devices allowed year-round logging by lifting the front end of the log while the tail end dragged.",
+      "The first bummers were low cart-like devices with small wheels, with the log's front end placed on top.",
+      "Hanging the log under the axle by a chain was the next advance.",
+      "Simple versions of the hanging design were called logging arches.",
+      "The high-wheel or big-wheel was invented in Michigan in the 1870s.",
+      "High-wheels had wheels 6 to 10 feet in diameter and a special cam for the lift chain.",
+      "Horses backed the wheels to straddle the front end of the log and were unhitched.",
+      "The device tipped, raising the drive pole and lowering the cams toward the log.",
+      "Chains were wrapped around the log, and drawing the pole back down to rehitch the horses tightened the chains and lifted the log's front end.",
+      "Wheel diameters increased as high-wheels spread, and brakes were added to reduce accidents.",
+      "One brake design lifted logs only when the horses were pulling and lowered the log automatically if it crept close to the horses downhill.",
+      "The type with the automatic brake is called a slip-tongue and the other a stiff-tongue.",
+      "Larger wheels made pulling easier and accommodated larger trunks.",
+      "High-wheels let a team pull logs 12 to 100 feet long, totaling 1,000 to 2,000 board feet in a load.",
+      "In the US, by 1920 mechanical skidders had replaced horses for pulling high-wheels."
+    ],
+    "related_video_id": "0otmcbnyM10",
+    "checked": true,
+    "source_line": "Text source: Wikipedia, \"Horse logging\" (CC BY-SA). Photos: public domain, via Wikimedia Commons."
+  },
+  "folder": "posts/2026-12-09-1437-big-wheels-logging",
+  "teaser": false,
+  "sponsor": null
+}
