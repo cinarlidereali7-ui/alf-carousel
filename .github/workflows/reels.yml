@@ -2,8 +2,9 @@ name: Reels paylas
 
 on:
   schedule:
-    # İki günde bir, 17:31 UTC (Türkiye 20:31, ABD Doğu 12:31)
-    - cron: "31 17 */2 * *"
+    # Her gün 17:31 UTC (Türkiye 20:31, ABD Doğu 12:31) bakar; son Reels'ten 44 saat
+    # geçmediyse paylaşmaz. Böylece iki günde bir Reels çıkar.
+    - cron: "31 17 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -35,6 +36,7 @@ jobs:
       PUBLISH_FACEBOOK: ${{ vars.PUBLISH_FACEBOOK || '1' }}
       PUBLISH_INSTAGRAM: ${{ vars.PUBLISH_INSTAGRAM || '1' }}
       MODE: ${{ github.event.inputs.mode || 'publish' }}
+      FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
