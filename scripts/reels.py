@@ -147,14 +147,15 @@ def hours_since_last(items: list[dict]) -> float | None:
 def cmd_next() -> int:
     items = load()
     # Tatyana'nın takvimi: iki günde bir Short. Elle çalıştırmada (FORCE=1) bu bekleme atlanır.
-    min_hours = float(os.environ.get("REELS_MIN_HOURS", "44"))
-    h = hours_since_last(items)
-    if os.environ.get("FORCE") != "1" and h is not None and h < min_hours:
-        print(f"Son Reels {h:.0f} saat önce paylaşıldı, {min_hours:.0f} saat dolmadan yenisi paylaşılmaz.")
-        return 0
     it = next_item(items)
     if not it:
         print("Paylaşılacak Short yok (sıra boş ya da dosyası yüklenmemiş).")
+        return 0
+    # Bir Short'a özel bekleme süresi verilebilir (min_hours), yoksa varsayılan 44 saat.
+    min_hours = float(it.get("min_hours") or os.environ.get("REELS_MIN_HOURS", "44"))
+    h = hours_since_last(items)
+    if os.environ.get("FORCE") != "1" and h is not None and h < min_hours:
+        print(f"Son Reels {h:.0f} saat önce paylaşıldı, {min_hours:.0f} saat dolmadan yenisi paylaşılmaz.")
         return 0
     path = video_path(it)
     mb = path.stat().st_size / 1e6
