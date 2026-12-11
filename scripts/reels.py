@@ -149,8 +149,36 @@ def hours_since_last(items: list[dict]) -> float | None:
     return (datetime.now(timezone.utc) - max(times)).total_seconds() / 3600
 
 
+def fb_repost(items: list[dict]) -> bool:
+    """Facebook'tan silinip yeniden yüklenecek (etiketsiz paylaşılmış) Reels'leri sırayla yükle.
+    Günde en fazla bir tane. True dönerse bu çalışmada iş yapıldı ya da beklendi demektir."""
+    if os.environ.get("PUBLISH_FACEBOOK", "1") != "1":
+        return False
+    todo = [i for i in items if i.get("posted") and not i.get("facebook_id") and video_path(i)]
+    if not todo:
+        return False
+    done = [datetime.strptime(i["fb_reposted"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            for i in items if i.get("fb_reposted")]
+    if done and os.environ.get("FORCE") != "1":
+        h = (datetime.now(timezone.utc) - max(done)).total_seconds() / 3600
+        if h < 20:
+            print(f"Facebook yeniden yükleme: son yükleme {h:.0f} saat önce, yarını bekliyor.")
+            return True
+    it = todo[0]
+    path = video_path(it)
+    print(f"Facebook'a etiketli yeniden yükleniyor: {it['id']}")
+    it["facebook_id"] = publish_facebook_reel(os.environ["FB_PAGE_ID"], path, caption(it, "facebook"),
+                                              ai=it.get("ai_visuals", True))
+    it["fb_reposted"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    save(items)
+    print("Facebook Reels:", it["facebook_id"])
+    return True
+
+
 def cmd_next() -> int:
     items = load()
+    if fb_repost(items):
+        return 0
     # Tatyana'nın takvimi: iki günde bir Short. Elle çalıştırmada (FORCE=1) bu bekleme atlanır.
     it = next_item(items)
     if not it:
