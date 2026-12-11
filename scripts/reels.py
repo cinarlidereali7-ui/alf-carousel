@@ -159,7 +159,7 @@ def fb_repost(items: list[dict]) -> bool:
         return False
     done = [datetime.strptime(i["fb_reposted"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
             for i in items if i.get("fb_reposted")]
-    if done and os.environ.get("FORCE") != "1":
+    if done:
         h = (datetime.now(timezone.utc) - max(done)).total_seconds() / 3600
         if h < 20:
             print(f"Facebook yeniden yükleme: son yükleme {h:.0f} saat önce, yarını bekliyor.")
@@ -184,8 +184,8 @@ def cmd_next() -> int:
     if not it:
         print("Paylaşılacak Short yok (sıra boş ya da dosyası yüklenmemiş).")
         return 0
-    # Bir Short'a özel bekleme süresi verilebilir (min_hours), yoksa varsayılan 44 saat.
-    min_hours = float(it.get("min_hours") or os.environ.get("REELS_MIN_HOURS", "44"))
+    # Bir Short'a özel bekleme süresi verilebilir (min_hours), yoksa varsayılan 20 saat (günde bir Reels).
+    min_hours = float(it.get("min_hours") or os.environ.get("REELS_MIN_HOURS", "20"))
     h = hours_since_last(items)
     if os.environ.get("FORCE") != "1" and h is not None and h < min_hours:
         print(f"Son Reels {h:.0f} saat önce paylaşıldı, {min_hours:.0f} saat dolmadan yenisi paylaşılmaz.")
