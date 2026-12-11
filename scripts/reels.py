@@ -92,9 +92,8 @@ def publish_instagram_reel(ig_user_id: str, path: Path, text: str, ai: bool = Tr
     r = requests.post(f"{G}/{ig_user_id}/media", data={**base, "is_ai_generated": "true"} if ai else base,
                       timeout=120)
     if ai and r.status_code >= 400 and "is_ai_generated" in r.text:
-        # Alan bu hesapta desteklenmiyorsa etiketsiz dene; açıklamadaki AI notu yine durur.
-        print("Uyarı: is_ai_generated kabul edilmedi, açıklamadaki AI notuyla devam ediliyor.")
-        r = requests.post(f"{G}/{ig_user_id}/media", data=base, timeout=120)
+        # Etiketsiz paylaşmak erişimi düşürüyor; o yüzden hiç paylaşma, uyarı aç.
+        raise RuntimeError("Instagram AI etiketini kabul etmedi; etiketsiz paylaşılmadı. " + r.text[:300])
     data = _check(r)
     cid = data["id"]
     upload_url = data.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{G.rsplit('/', 1)[1]}/{cid}"
@@ -115,16 +114,22 @@ def publish_instagram_reel(ig_user_id: str, path: Path, text: str, ai: bool = Tr
     return _check(r)["id"]
 
 
-def publish_facebook_reel(page_id: str, path: Path, text: str) -> str:
+def publish_facebook_reel(page_id: str, path: Path, text: str, ai: bool = True) -> str:
     r = requests.post(f"{G}/{page_id}/video_reels", data={
         "upload_phase": "start", "access_token": _token()}, timeout=120)
     data = _check(r)
     vid = data["video_id"]
     upload_url = data.get("upload_url") or f"https://rupload.facebook.com/video-upload/{G.rsplit('/', 1)[1]}/{vid}"
     _upload_bytes(upload_url, path)
-    r = requests.post(f"{G}/{page_id}/video_reels", data={
-        "upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
-        "description": text, "access_token": _token()}, timeout=120)
+    finish = {"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
+              "description": text, "access_token": _token()}
+    if ai:
+        # Facebook'un resmi "AI info" etiketi. Açıklamadaki not tek başına yetmiyor:
+        # etiketsiz gerçekçi AI videoları önerilerden çıkarılıyor.
+        finish["is_ai_generated"] = "true"
+    r = requests.post(f"{G}/{page_id}/video_reels", data=finish, timeout=120)
+    if ai and r.status_code >= 400 and "is_ai_generated" in r.text:
+        raise RuntimeError("Facebook AI etiketini kabul etmedi; etiketsiz paylaşılmadı. " + r.text[:300])
     _check(r)
     return vid
 
@@ -174,7 +179,8 @@ def cmd_next() -> int:
         save(items)
     if fb_on and not it.get("facebook_id"):
         try:
-            it["facebook_id"] = publish_facebook_reel(os.environ["FB_PAGE_ID"], path, caption(it, "facebook"))
+            it["facebook_id"] = publish_facebook_reel(os.environ["FB_PAGE_ID"], path, caption(it, "facebook"),
+                                                     ai=it.get("ai_visuals", True))
             print("Facebook Reels:", it["facebook_id"])
         except Exception as e:
             errors.append(f"Facebook: {e}")
