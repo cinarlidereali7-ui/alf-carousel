@@ -1,0 +1,131 @@
+{
+  "topic": "Log driving",
+  "source": {
+    "title": "Log driving",
+    "url": "https://en.wikipedia.org/wiki/Log_driving"
+  },
+  "photos": [
+    {
+      "title": "File:Flößerei Drei Flößer.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Fl%C3%B6%C3%9Ferei_Drei_Fl%C3%B6%C3%9Fer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Fl%C3%B6%C3%9Ferei_Drei_Fl%C3%B6%C3%9Fer.jpg",
+      "license": "Public domain",
+      "basis": "author died 70+ years ago (Commons PD-old category)",
+      "year": 1890,
+      "author": "Paul Sinner",
+      "credit": "Wolfgang Hesse: Ansichten aus Schwaben; Kunst, Land und Leute in Aufnahmen der ersten Tübinger Lichtbildner und des Foto"
+    },
+    {
+      "title": "File:Stillwater boom on the St. Croix River, Stillwater, Minnesota - DPLA - d6b86c38b325b184804cdecaf2b75f48.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Stillwater_boom_on_the_St._Croix_River%2C_Stillwater%2C_Minnesota_-_DPLA_-_d6b86c38b325b184804cdecaf2b75f48.jpg/1920px-Stillwater_boom_on_the_St._Croix_River%2C_Stillwater%2C_Minnesota_-_DPLA_-_d6b86c38b325b184804cdecaf2b75f48.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Stillwater_boom_on_the_St._Croix_River,_Stillwater,_Minnesota_-_DPLA_-_d6b86c38b325b184804cdecaf2b75f48.jpg",
+      "license": "Public domain",
+      "basis": "made in 1860; any photographer died long before 1956",
+      "year": 1860,
+      "author": "Sinclair, James",
+      "credit": "File URL IIIF manifest Catalog record"
+    },
+    {
+      "title": "File:Alexander McMartin Grist Mill, built 1847, Martintown, ON (I0002516).tiff",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Alexander_McMartin_Grist_Mill%2C_built_1847%2C_Martintown%2C_ON_%28I0002516%29.tiff/lossy-page1-1920px-Alexander_McMartin_Grist_Mill%2C_built_1847%2C_Martintown%2C_ON_%28I0002516%29.tiff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Alexander_McMartin_Grist_Mill,_built_1847,_Martintown,_ON_(I0002516).tiff",
+      "license": "Public domain",
+      "basis": "author died 70+ years ago (Commons PD-old category)",
+      "year": 1500,
+      "author": "Bartle Brothers",
+      "credit": "All images from the Bartle Brothers fonds were uploaded as part of the Archives of Ontario’s GLAM Wiki project."
+    }
+  ],
+  "post": {
+    "kicker": "North American rivers · the spring log drive",
+    "slides": [
+      {
+        "type": "cover",
+        "headline": "The Kitchen That Floated Behind the Log Drivers"
+      },
+      {
+        "type": "text",
+        "text": "In autumn a small team hauled tools upstream, cleared ground and built a rough camp. When winter froze everything, a bigger crew cut the trees into 16-foot lengths and used oxen or horses to drag them over iced trails to the riverbank, stacking them on rollways.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "Spring thaw raised the water, and the logs were rolled off the rollways into the river. Men called log drivers, or river pigs, steered them along. On wide, slow stretches the logs could be lashed into rafts. On small wild ones, loose logs went down in masses, much like a cattle drive.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "The jam crew took the experienced, nimble men. They watched the likely trouble spots and ran to a starting jam to pry out the key logs with peaveys, sometimes dynamite. Left alone, a jam could hold back millions of board feet for miles upriver and take weeks to clear.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "Jam crew work meant standing on moving logs and running from one to the next, and many drivers died after falling and getting crushed. The rear crew, less experienced men, waded in icy water pushing stragglers off the banks and out of trees, while others on shore used pike poles.",
+        "with_photo": true
+      },
+      {
+        "type": "text",
+        "text": "A wannigan, a kitchen built on a raft, floated along behind the drivers and served four meals a day to men working in cold water. It also supplied tents and blankets when nothing better turned up. Where roads ran beside the river, a wagon train called a Mary Anne hauled the camp supplies.",
+        "with_photo": true
+      },
+      {
+        "type": "text",
+        "text": "Every timber firm stamped its own end mark on its logs, and altering one was a crime. At the mill the logs were caught by a boom and sorted by owner before any sawing. Drives also clashed with boat traffic, because logs sometimes filled the whole river.",
+        "with_photo": false
+      },
+      {
+        "type": "end",
+        "text": "Railroads and trucks made most drives unnecessary, and environmental law changes in the 1970s ended most of what was left in the US and Canada. A Canadian one-dollar note issued in 1974 showed a drive on the Ottawa River."
+      }
+    ],
+    "caption": "Before trucks and rail, the spring thaw did the hauling. Crews of river pigs rode loose logs down the current, and a kitchen on a raft trailed behind them serving four meals a day. Which part of the drive would you have taken on, the jam crew or the rear crew?",
+    "hashtags": [
+      "#logginghistory",
+      "#logdriving",
+      "#riverpigs",
+      "#forestry",
+      "#lumberjack",
+      "#NorthAmericanHistory"
+    ],
+    "image_queries": [
+      "log drive river lumberjacks",
+      "wannigan log drive kitchen raft",
+      "river drivers peavey log jam"
+    ],
+    "claims": [
+      "Log driving moved logs from forests to sawmills and pulp mills using a river's current.",
+      "Log driving was the main transport method of the early logging industry in Europe and North America.",
+      "In autumn a small team hauled tools upstream, cleared ground and built crude camp buildings.",
+      "In winter a larger crew cut trees into 5-metre (16 ft) lengths.",
+      "Logs were hauled by oxen or horses over iced trails to the riverbank and decked on rollways.",
+      "In spring, when snow thawed and water rose, the logs were rolled into the river.",
+      "Men called log drivers or river pigs guided the logs.",
+      "On broad, slower river stretches logs might be bound into timber rafts.",
+      "On small, wild stretches masses of individual logs were driven down the river like herds of cattle.",
+      "The jam crew was made up of the more experienced and nimble men.",
+      "The jam crew watched likely jam spots and tried to dislodge key logs quickly using peaveys and possibly dynamite.",
+      "A jam could back up millions of board feet of lumber for miles and take weeks to break up.",
+      "Jam crew drivers stood on moving logs and ran from one to another.",
+      "Many drivers died by falling and being crushed by logs.",
+      "The rear crew was a larger group of less experienced men who pushed stragglers off banks and out of trees.",
+      "The rear crew spent more time wading in icy water than balancing on logs.",
+      "Other men worked from the bank pushing logs with pike poles.",
+      "A wannigan was a kitchen built on a raft that followed the drivers down the river.",
+      "The wannigan served four meals a day and provided tents and blankets if no better lodging was available.",
+      "A wangan train called a Mary Anne was a caravan of wagons pulled by four- or six-horse teams where roads followed the river.",
+      "Each timber firm had its own end mark on its logs.",
+      "Obliterating or altering a timber mark was a crime.",
+      "At the mill logs were captured by a log boom and sorted for ownership before being sawn.",
+      "Log drives often conflicted with navigation because logs sometimes filled the entire river.",
+      "Log driving became increasingly unnecessary with railroads and trucks on logging roads.",
+      "Most log driving in the US and Canada ended with environmental legislation changes in the 1970s.",
+      "The Canadian one-dollar note issued in 1974 and withdrawn in 1989 showed log driving on the Ottawa River."
+    ],
+    "related_video_id": "zttBBCbR6-k",
+    "checked": true,
+    "source_line": "Text source: Wikipedia, \"Log driving\" (CC BY-SA). Photos: Bartle Brothers, Paul Sinner, public domain, via Wikimedia Commons."
+  },
+  "folder": "posts/2026-12-11-0032-log-driving",
+  "teaser": false,
+  "sponsor": null
+}
