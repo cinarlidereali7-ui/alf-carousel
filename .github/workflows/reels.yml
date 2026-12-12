@@ -2,8 +2,8 @@ name: Reels paylas
 
 on:
   schedule:
-    # Her gün 17:31 UTC (Türkiye 20:31, ABD Doğu 12:31) bir Reels paylaşır.
-    # Önce Facebook'a etiketli yeniden yüklenecekler, sonra sıradaki yeni Short.
+    # Her gün 17:31 UTC (Türkiye 20:31, ABD Doğu 12:31) bakar; son Reels'ten 44 saat geçtiyse
+    # sıradakini paylaşır. Böylece Tatyana'nın YouTube düzeni gibi iki günde bir Reels çıkar.
     - cron: "31 17 * * *"
   workflow_dispatch:
     inputs:
