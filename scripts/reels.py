@@ -56,22 +56,43 @@ def video_path(item: dict) -> Path | None:
     return out
 
 
+# Yorum -> DM akışı (12 Aralık 2026): Meta Business Suite > Gelen Kutusu > Otomasyonlar'da
+# "Yorumdan mesaja" kuralları var. Bu kelimelerden biri yorumlanınca uzun videonun linki ve
+# abone ol linki otomatik DM ile gider. Yeni bir uzun video için yeni kelime eklenecekse
+# hem buraya hem Business Suite'e eklenmeli. Videoların sonundaki "COMMENT X" kartı da aynı kelime.
+DM_KEYWORDS = {
+    "wvbVBE_xQI4": "FLUME",   # The Fastest Way Down the Mountain Was a Water Chute With No Brakes
+    "rKdPUwzT_KY": "SLACK",   # Why Loggers Left Slack in a Cable Holding 3 Tons of Timber
+    "KqxomRJizNw": "DONKEY",  # He Pulled 30-Ton Logs He Could Never See
+}
+SUBSCRIBE_URL = "https://www.youtube.com/@AmericanLoggingForests?sub_confirmation=1"
+
+
 def caption(item: dict, platform: str) -> str:
     """Short'un kendi açıklaması kullanılır (Tatyana'nın yazdığı metin).
-    "Full story: ..." satırına Facebook'ta link eklenir, Instagram'da bio'ya yönlendirilir."""
+    Instagram: "Full story" satırı yerine yorum çağrısı (DM ile link gider), kelime yoksa bio'ya yönlendirme.
+    Facebook: "Full story" satırının altına uzun videonun linki ve abone ol linki."""
     text = item["description"].strip()
     text = re.sub(r"[ \t]*#shorts\b", "", text, flags=re.I)  # YouTube'a özel etiket
     long_id = item.get("long_id")
+    kw = DM_KEYWORDS.get(long_id or "")
     if long_id:
         link = f"https://youtu.be/{long_id}"
         if platform == "facebook":
-            new = rf"\g<0>\n{link}"
+            new = rf"\g<0>\n{link}\nSubscribe for more: {SUBSCRIBE_URL}"
+        elif kw:
+            new = f"Want the full film? Comment {kw} and we'll DM you the link."
         else:
             new = r"\g<0> (link in bio)"
-        text, n = re.subn(r"^Full story:.*$", new, text, count=1, flags=re.M)
+        text, n = re.subn(r"^Full story:.*$", lambda m: m.expand(new) if "\\g<0>" in new else new,
+                          text, count=1, flags=re.M)
         if n == 0:
-            extra = link if platform == "facebook" else "Link in bio."
-            text += f"\n\nFull story on our YouTube channel: {extra}"
+            if platform == "facebook":
+                text += f"\n\nFull story on our YouTube channel: {link}\nSubscribe for more: {SUBSCRIBE_URL}"
+            elif kw:
+                text += f"\n\nWant the full film? Comment {kw} and we'll DM you the link."
+            else:
+                text += "\n\nFull story on our YouTube channel. Link in bio."
     if item.get("ai_visuals", True):
         # Meta, gerçekçi yapay zekâ görsellerinde etiket istiyor (2 Aralık 2026'dan beri).
         text += "\n\nSome scenes in this video were made with AI."
