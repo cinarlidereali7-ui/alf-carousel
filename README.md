@@ -27,8 +27,16 @@ Amaç: Instagram/Facebook Reels izleyicisini YouTube'daki uzun videoya ve abone 
   "Want the full film? Comment KELİME..." yazılır. Facebook'ta uzun video linki + abone ol linki durur.
 - Sıradaki 9 Short'un sonuna 3 saniyelik "COMMENT KELİME" kapanış kartı eklendi (shorts/ klasöründeki dosyalar).
   Tatyana'nın YouTube için kullandığı orijinal dosyalara dokunulmadı.
-- **Yeni uzun videonun Short'ları eklenirken:** yeni bir kelime seç, Business Suite'te aynı formatta yeni
-  "Yorumdan mesaja" kuralı aç, `DM_KEYWORDS`'e ekle, Short'ların sonuna aynı kartı ekle.
+- **Yeni Short'lar eklenirken (Tatyana yeni Short'ları klasöre koyunca):**
+  1. Short, zaten kelimesi olan bir uzun videodan geliyorsa (FLUME/SLACK/DONKEY) aynı kelimeyi kullan.
+     Yeni bir uzun videodan geliyorsa kısa, yorumda kendiliğinden geçmeyecek bir kelime seç (ör. konunun tek kelimelik adı).
+  2. Yeni kelimeyse: Business Suite → Gelen Kutusu → Otomasyonlar → "Yorumdan mesaja" → Şimdi dene.
+     Kanal: Messenger + Instagram. Anahtar kelimeler: KELIME, Kelime, kelime (büyük/küçük harf duyarlı, Enter'lar arasında 1 sn bekle).
+     Özel mesaj, mevcut 3 kuralla aynı yapıda: "Here's the full film: BAŞLIK" + youtu.be linki + filmi anlatan bir cümle +
+     "We're a small channel trying to get to 1,000 subscribers..." + `?sub_confirmation=1` linki. Yorum yanıtı İngilizce.
+     Sonra `scripts/reels.py` → `DM_KEYWORDS`'e `"UZUN_VIDEO_ID": "KELIME"` ekle.
+  3. Kart: `bash tools/add_endcard.sh short.mp4 KELIME dosya_id` → `shorts/` altına parçaları yazar. shorts.json'a kaydı ekle.
+  4. Test: başka bir hesaptan kelimeyi yorumla; sayfa otomatik cevap verip DM göndermeli (sayfanın kendi yorumu tetiklemez).
 - Tek sistem kuralı: Instagram ve Facebook'a sadece bu depodaki workflow'lar paylaşım yapar.
   Başka bir sohbetten/araçtan elle paylaşım yapılmaz ki aynı video iki kez çıkmasın.
 
