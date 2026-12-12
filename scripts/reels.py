@@ -205,8 +205,8 @@ def cmd_next() -> int:
     if not it:
         print("Paylaşılacak Short yok (sıra boş ya da dosyası yüklenmemiş).")
         return 0
-    # Bir Short'a özel bekleme süresi verilebilir (min_hours), yoksa varsayılan 20 saat (günde bir Reels).
-    min_hours = float(it.get("min_hours") or os.environ.get("REELS_MIN_HOURS", "20"))
+    # Bir Short'a özel bekleme süresi verilebilir (min_hours), yoksa varsayılan 44 saat: Tatyana YouTube'a iki günde bir Short yüklüyor, Reels de aynı düzende çıkar.
+    min_hours = float(it.get("min_hours") or os.environ.get("REELS_MIN_HOURS", "44"))
     h = hours_since_last(items)
     if os.environ.get("FORCE") != "1" and h is not None and h < min_hours:
         print(f"Son Reels {h:.0f} saat önce paylaşıldı, {min_hours:.0f} saat dolmadan yenisi paylaşılmaz.")
