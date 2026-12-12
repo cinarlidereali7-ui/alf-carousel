@@ -1,0 +1,135 @@
+{
+  "topic": "Log flume",
+  "source": {
+    "title": "Log flume",
+    "url": "https://en.wikipedia.org/wiki/Log_flume"
+  },
+  "photos": [
+    {
+      "title": "File:High-Trestle-Sanger-Flume.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/High-Trestle-Sanger-Flume.jpg/1920px-High-Trestle-Sanger-Flume.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:High-Trestle-Sanger-Flume.jpg",
+      "license": "Public domain",
+      "basis": "author died 70+ years ago (Commons PD-old category)",
+      "year": 1889,
+      "author": "Hume-Bennett Lumber Company",
+      "credit": "Johnston, Hank (1996). They Felled the Redwoods: A Saga of Rails and Flumes in the High Sierra. Fish Camp, California: S"
+    },
+    {
+      "title": "File:Madera-Sugar-Pine-Flume-Cart.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Madera-Sugar-Pine-Flume-Cart.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Madera-Sugar-Pine-Flume-Cart.jpg",
+      "license": "Public domain",
+      "basis": "author died 70+ years ago (Commons PD-old category)",
+      "year": 1915,
+      "author": "U.S. Forest Service Collection",
+      "credit": "Johnston, Hank (1997). The Whistles Blow No More. Stauffer Publishing. ISBN 0-87046-067-6."
+    },
+    {
+      "title": "File:Madera Sugar Pine Company China Store Flume Trestle.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Madera_Sugar_Pine_Company_China_Store_Flume_Trestle.jpg/1920px-Madera_Sugar_Pine_Company_China_Store_Flume_Trestle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Madera_Sugar_Pine_Company_China_Store_Flume_Trestle.jpg",
+      "license": "Public domain",
+      "basis": "author died 70+ years ago (Commons PD-old category)",
+      "year": 1900,
+      "author": "Madera Sugar Pine Company photo",
+      "credit": "\"Thunder in the Mountains: The Life and Times of Madera Sugar Pine,\" by Hank Johnston (1968)"
+    }
+  ],
+  "post": {
+    "kicker": "Sierra Nevada, California · 1859",
+    "slides": [
+      {
+        "type": "cover",
+        "headline": "Riding a Logging Flume at 40 mph"
+      },
+      {
+        "type": "text",
+        "text": "In 1859 J. W. Haines put up the first lumber flume that worked. It ran 15 miles between Lake Tahoe and Reno and finished in Washoe Valley, where the Virginia and Truckee Railroad ended. Half a million feet of lumber a day came down from the eastern Sierra Nevada, bound for the Comstock Lode.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "The first flumes were square wooden boxes. They jammed, cost a lot to build and needed steady repair. V-shaped flumes let a stuck log lift free as water rose around it. The source dates those to 1867, though it also calls the 1859 trough V-shaped, so the two dates don't match.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "Flumes cost less than logging railroads to build and run. Their light trestles crossed gulches, and they fit canyons too narrow for track. That light build meant a fire, flood or falling tree could wreck one, but repairs were cheap. Water rights were often hard to get and got settled in court.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "Most flume sites were wild, undeveloped country, so crews carried lumber and supplies in by hand. A crew was six to eight workers. Four stayed up on the trestle while one stayed low and sent lumber up to them. Reports point to many injuries and deaths from falls, but no fatality numbers exist.",
+        "with_photo": true
+      },
+      {
+        "type": "text",
+        "text": "Flume herders were posted along the line to check on the lumber and the water, and on long flumes they lived in houses beside it. Messages went by light signal, later by telephone. Some herders rode down in small boats. On the Sanger Lumber Company flume the boats reached 40 miles per hour with no brakes.",
+        "with_photo": true
+      },
+      {
+        "type": "text",
+        "text": "Three California companies built flumes of nearly the same length to get Sierra Nevada lumber to railroad depots: 54 miles to Madera in 1877, 62 miles to Sanger in 1890 and 65 miles to Clovis in 1891. Each was billed as the world's longest. Some measurements may be exaggerated, and later checks are inconclusive.",
+        "with_photo": false
+      },
+      {
+        "type": "end",
+        "text": "Logging trucks began taking over from flumes in the 1910s. By 1984 just one lumber flume still ran in the U.S., the nine-mile Broughton flume from Willard, Washington, to Hood. It shut down on December 19, 1986."
+      }
+    ],
+    "caption": "In 1859 J. W. Haines built a flume that sent half a million feet of lumber a day out of the Sierra Nevada. Later California flumes were reported at more than 60 miles, and boats on the Sanger Lumber Company flume reached 40 miles per hour with no brakes. The last working lumber flume in the U.S. shut down in December 1986.",
+    "hashtags": [
+      "#logginghistory",
+      "#logflume",
+      "#sierranevada",
+      "#forestry",
+      "#americanhistory",
+      "#lumberindustry"
+    ],
+    "image_queries": [
+      "log flume Sierra Nevada historic photograph",
+      "Fresno Flume and Irrigation Company flume Shaver Lake",
+      "Broughton Lumber Company flume Washington"
+    ],
+    "claims": [
+      "Flumes were cheaper to build and operate than logging railroads.",
+      "J. W. Haines built the first successful lumber flume in 1859.",
+      "The 1859 flume ran 15 miles between Lake Tahoe and Reno.",
+      "The 1859 flume ended in Washoe Valley at the Virginia and Truckee Railroad terminus.",
+      "The 1859 flume brought a half-million feet of lumber daily from the eastern Sierra Nevada to the Comstock Lode.",
+      "Early flumes were square box flumes that were prone to jams, costly to build and needed constant maintenance.",
+      "V-shaped flumes let a jammed log free itself as the water level rose.",
+      "The source dates the first V-shaped flumes to 1867 but also calls the 1859 trough V-shaped, so its dates do not fully agree.",
+      "Flumes could cross gulches with lighter trestles than railroads needed.",
+      "Flumes fit inside narrower canyons where there was no room for a railroad.",
+      "Flumes were damaged more easily by fire, floods, wind and falling timber, but could be repaired more cheaply.",
+      "Water rights for flumes were often difficult to secure.",
+      "Rights to move water between drainage basins were often settled in court.",
+      "Flume sites were mostly in rough, undeveloped wilderness, and lumber and supplies were carried in by hand.",
+      "Construction crews had six to eight workers.",
+      "On trestles four workers were aloft continuously and one low man handled and sent up the lumber.",
+      "Reports suggest falls caused many injuries and deaths, but fatality statistics are unavailable.",
+      "Flume herders checked the flow of lumber and water at points along the flume.",
+      "On longer flumes herders lived in permanent flume houses along the route.",
+      "Light signals, and later telephone lines, allowed communication along the flume.",
+      "Flume herders and others sometimes rode down the flume in small boats for inspection or thrills.",
+      "Boats on the Sanger Lumber Company flume traveled at 40 miles per hour without brakes.",
+      "In 1877 the California Lumber Company completed a 54-mile flume to Madera.",
+      "In 1890 the Kings River Lumber Company completed a 62-mile flume to Sanger.",
+      "In 1891 the Fresno Flume and Irrigation Company built a 65-mile flume to Clovis.",
+      "The three flumes linked Sierra Nevada logging operations to railroad shipping depots in the San Joaquin Valley.",
+      "All three were purported to be the world's longest flume, but some measurements may have been exaggerated and attempts at confirmation are inconclusive.",
+      "Logging trucks started to replace flumes in the 1910s.",
+      "By 1984 only one lumber flume was operating in the United States.",
+      "The Broughton Lumber flume was a nine-mile V-flume carrying lumber from Willard, Washington to a finishing mill in Hood.",
+      "The Broughton flume closed on December 19, 1986."
+    ],
+    "related_video_id": "wvbVBE_xQI4",
+    "checked": true,
+    "source_line": "Text source: Wikipedia, \"Log flume\" (CC BY-SA). Photos: Hume-Bennett Lumber Company, Madera Sugar Pine Company photo, public domain, via Wikimedia Commons."
+  },
+  "folder": "posts/2026-12-12-0024-log-flume",
+  "teaser": false,
+  "sponsor": null
+}
