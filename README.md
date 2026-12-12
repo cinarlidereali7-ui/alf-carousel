@@ -14,6 +14,24 @@ Facebook sayfası ile Instagram hesabına paylaşır.
 5. Kartlar `posts/` klasörüne çizilir, depoya gönderilir, sonra yayınlanır.
 6. `history.json` her yayını kaydeder; aynı konu ve fotoğraf tekrar kullanılmaz.
 
+## Yorum → DM akışı (12 Aralık 2026'da kuruldu)
+
+Amaç: Instagram/Facebook Reels izleyicisini YouTube'daki uzun videoya ve abone olmaya taşımak
+(Shorts saatleri 4.000 saate sayılmıyor, uzun video saatleri sayılıyor).
+
+- **Meta Business Suite → Gelen Kutusu → Otomasyonlar → "Yorumdan mesaja"** altında 3 kural var
+  (Instagram + Messenger): `FLUME`, `SLACK`, `DONKEY` (her biri büyük/küçük harf varyasyonlarıyla).
+  Bu kelime yorumlanınca otomatik DM gider: uzun videonun linki + "1.000 aboneye ulaşmaya çalışıyoruz"
+  notuyla `?sub_confirmation=1` abone ol linki. Yoruma da herkese açık kısa bir cevap yazılır.
+- `scripts/reels.py` → `DM_KEYWORDS`: Instagram açıklamasında "Full story" satırı yerine
+  "Want the full film? Comment KELİME..." yazılır. Facebook'ta uzun video linki + abone ol linki durur.
+- Sıradaki 9 Short'un sonuna 3 saniyelik "COMMENT KELİME" kapanış kartı eklendi (shorts/ klasöründeki dosyalar).
+  Tatyana'nın YouTube için kullandığı orijinal dosyalara dokunulmadı.
+- **Yeni uzun videonun Short'ları eklenirken:** yeni bir kelime seç, Business Suite'te aynı formatta yeni
+  "Yorumdan mesaja" kuralı aç, `DM_KEYWORDS`'e ekle, Short'ların sonuna aynı kartı ekle.
+- Tek sistem kuralı: Instagram ve Facebook'a sadece bu depodaki workflow'lar paylaşım yapar.
+  Başka bir sohbetten/araçtan elle paylaşım yapılmaz ki aynı video iki kez çıkmasın.
+
 ## Telif ve reklam kuralları (kodda uygulanıyor)
 
 - **Fotoğraflar:** Sadece Wikimedia Commons'ta kamu malı olanlar ve ayrıca Türkiye'de de serbest olanlar
