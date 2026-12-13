@@ -1,0 +1,121 @@
+{
+  "topic": "Crosscut saw",
+  "source": {
+    "title": "Crosscut saw",
+    "url": "https://en.wikipedia.org/wiki/Crosscut_saw"
+  },
+  "photos": [
+    {
+      "title": "File:Tree fellers withe the Madera Sugar Pine Company, around 1911.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Tree_fellers_withe_the_Madera_Sugar_Pine_Company%2C_around_1911.jpg/1920px-Tree_fellers_withe_the_Madera_Sugar_Pine_Company%2C_around_1911.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Tree_fellers_withe_the_Madera_Sugar_Pine_Company,_around_1911.jpg",
+      "license": "Public domain",
+      "basis": "author died 70+ years ago (Commons PD-old category)",
+      "year": 1911,
+      "author": "Madera Sugar Pine Company",
+      "credit": "Johnston, Hank (1968). Thunder in the Mountains: The Life and Times of Madera Sugar Pine. Trans-Anglo Books. ISBN 0-8704"
+    },
+    {
+      "title": "File:Madera Sugar Pine Company fellers undercut 1911.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Madera_Sugar_Pine_Company_fellers_undercut_1911.jpg/1920px-Madera_Sugar_Pine_Company_fellers_undercut_1911.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Madera_Sugar_Pine_Company_fellers_undercut_1911.jpg",
+      "license": "Public domain",
+      "basis": "author died 70+ years ago (Commons PD-old category)",
+      "year": 1911,
+      "author": "Madera Sugar Pine Company",
+      "credit": "Johnston, Hank (1968). Thunder in the Mountains: The Life and Times of Madera Sugar Pine. Trans-Anglo Books. ISBN 0-8704"
+    },
+    {
+      "title": "File:Sawing and butting at L.B. Curtis & Co's (NYPL b11707593-G90F382 012F).tiff",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Sawing_and_butting_at_L.B._Curtis_%26_Co%27s_%28NYPL_b11707593-G90F382_012F%29.tiff/lossy-page1-1920px-Sawing_and_butting_at_L.B._Curtis_%26_Co%27s_%28NYPL_b11707593-G90F382_012F%29.tiff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Sawing_and_butting_at_L.B._Curtis_%26_Co%27s_(NYPL_b11707593-G90F382_012F).tiff",
+      "license": "Public domain",
+      "basis": "author died 70+ years ago (Commons PD-old category)",
+      "year": null,
+      "author": "Scan by NYPL",
+      "credit": "https://digitalcollections.nypl.org/items/510d47e0-1248-a3d9-e040-e00a18064a99"
+    }
+  ],
+  "post": {
+    "kicker": "Pennsylvania · about 1880",
+    "slides": [
+      {
+        "type": "cover",
+        "headline": "Loggers Felled With Axes Until About 1880"
+      },
+      {
+        "type": "text",
+        "text": "For a long time, American loggers brought trees down with axes and used the crosscut saw only afterward, to cut the fallen trunks into lengths. That changed around 1880. Starting in Pennsylvania, loggers began taking the saw to standing trees too.",
+        "with_photo": true
+      },
+      {
+        "type": "text",
+        "text": "The saw itself is old. Records show crosscut saws in the Roman Empire, though they weren't common then. Europe took them up widely by the mid-15th century, and around that time southern Germany developed the M tooth pattern to replace the plain teeth of earlier saws.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "Teeth work in pairs, one scoring the wood left of the blade and one to the right, cutting a channel down into the log. A raker follows and pares the bottom like a chisel, curling a strip of wood up into the gullet. Long noodle-like strings coming out mean the saw is cutting well.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "Bucking saws are stiffer and heavier, which helps on downed logs and lets one person work a two-man saw by pushing as well as pulling. Felling saws are thinner and lighter, with the back curved inward, which leaves room for wedges that keep the cut from closing on the blade.",
+        "with_photo": true
+      },
+      {
+        "type": "text",
+        "text": "Next to a chainsaw, a crosscut kit weighs far less, since there's no fuel or oil to carry. The sawyer also stands several feet farther from the log. With no engine noise, the crew can talk to each other and listen to the log as the stresses in it shift.",
+        "with_photo": false
+      },
+      {
+        "type": "end",
+        "text": "In the United States, chainsaws are barred from designated wilderness areas, while crosscut saws are allowed on all federal lands. The Forest Service trains employees and volunteers on them, and in September 2005 it field-tested vintage saws against modern ones."
+      }
+    ],
+    "caption": "Until about 1880, American loggers mostly cut trees down with axes and saved the crosscut saw for chopping up the trunks afterward. Pennsylvania loggers started using it on standing timber around that year. A good saw throws out long, noodle-like strings of wood, and that's how a sawyer could tell it was sharp and set right.",
+    "hashtags": [
+      "#logginghistory",
+      "#crosscutsaw",
+      "#forestry",
+      "#lumberjack",
+      "#vintagetools",
+      "#americanforests"
+    ],
+    "image_queries": [
+      "crosscut saw loggers felling tree",
+      "two-man crosscut saw lumberjacks",
+      "vintage crosscut saw teeth"
+    ],
+    "claims": [
+      "A crosscut saw is designed to cut wood across the grain.",
+      "Crosscut saw teeth have their cutting edges angled in an alternating pattern.",
+      "Many sawtooth patterns have four cutters, with each left-cutting cutter paired with a right-cutting one.",
+      "A raker follows the cutters and pares the bottom of the kerf like a chisel or plane.",
+      "The raker lifts a strip of wood and curls it forward into the gullet.",
+      "Long noodle-shaped strings of wood coming out of the cut show the saw is working well.",
+      "Saws for logging include one-man and two-man saws, and both bucking and felling saws.",
+      "Bucking saws have a straighter back and are stiffer and heavier, and are used more on trees already downed.",
+      "The stiffness and weight of a bucking saw lets a two-man saw be used by one person, pushing as well as pulling.",
+      "Felling saws are thinner and lighter and have the back curved inward.",
+      "The concave back of a felling saw makes it easier to place wedges so the kerf doesn't close on the saw.",
+      "A crosscut saw kit weighs much less than a chainsaw kit.",
+      "A crosscut sawyer can stand several feet farther from the log than a chainsaw operator.",
+      "Crosscut saw use doesn't require hearing protection, so team members can communicate and the sawyer can hear the log as stresses change.",
+      "Records exist of crosscut saws in the Roman Empire, though they were not widely used.",
+      "Crosscut saws came into wide use in Europe in the middle of the 15th century.",
+      "The M tooth pattern was developed in 15th century south Germany; early saws had a plain tooth pattern.",
+      "Before about 1880, crosscut saws were mainly used for bucking, and axes were used to fell trees.",
+      "Starting in Pennsylvania about 1880, loggers began using saws for felling trees too.",
+      "In the United States, crosscut saw use is permitted on all federal lands, while chainsaws are not permitted in designated wilderness areas.",
+      "The United States Forest Service trains its employees and volunteers in crosscut saw use.",
+      "In September 2005 the United States Forest Service conducted field trials of vintage saws against modern saws."
+    ],
+    "related_video_id": "gHFACc-Gy5U",
+    "checked": true,
+    "source_line": "Text source: Wikipedia, \"Crosscut saw\" (CC BY-SA). Photos: Madera Sugar Pine Company, Scan by NYPL, public domain, via Wikimedia Commons."
+  },
+  "folder": "posts/2026-12-13-0029-crosscut-saw",
+  "teaser": false,
+  "sponsor": null
+}
