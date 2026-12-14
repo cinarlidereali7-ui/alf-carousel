@@ -135,6 +135,38 @@ def publish_instagram_reel(ig_user_id: str, path: Path, text: str, ai: bool = Tr
     return _check(r)["id"]
 
 
+def facebook_video_source(video_id: str) -> str:
+    """Facebook'a yüklenmiş videonun herkese açık mp4 adresi (Instagram'a video_url olarak verilir)."""
+    st = _check(requests.get(f"{G}/{video_id}", params={"fields": "source", "access_token": _token()},
+                             timeout=60))
+    if not st.get("source"):
+        raise RuntimeError(f"Facebook videosunun adresi alınamadı: {st}")
+    return st["source"]
+
+
+def publish_instagram_reel_url(ig_user_id: str, video_url: str, text: str, ai: bool = True) -> str:
+    """Yedek yol: dosya yüklemek yerine Instagram'a videonun adresini ver."""
+    data = {"media_type": "REELS", "video_url": video_url, "caption": text,
+            "share_to_feed": "true", "access_token": _token()}
+    if ai:
+        data["is_ai_generated"] = "true"
+    cid = _check(requests.post(f"{G}/{ig_user_id}/media", data=data, timeout=120))["id"]
+    t0 = time.time()
+    while time.time() - t0 < 900:
+        st = _check(requests.get(f"{G}/{cid}", params={
+            "fields": "status_code,status", "access_token": _token()}, timeout=60))
+        if st.get("status_code") == "FINISHED":
+            break
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram Reels (video_url) işlenemedi: {st}")
+        time.sleep(10)
+    else:
+        raise RuntimeError("Instagram Reels (video_url) 15 dakikada işlenmedi")
+    r = requests.post(f"{G}/{ig_user_id}/media_publish", data={
+        "creation_id": cid, "access_token": _token()}, timeout=120)
+    return _check(r)["id"]
+
+
 def publish_facebook_reel(page_id: str, path: Path, text: str, ai: bool = True) -> str:
     r = requests.post(f"{G}/{page_id}/video_reels", data={
         "upload_phase": "start", "access_token": _token()}, timeout=120)
@@ -218,13 +250,15 @@ def cmd_next() -> int:
     fb_on = os.environ.get("PUBLISH_FACEBOOK", "1") == "1"
     ig_on = os.environ.get("PUBLISH_INSTAGRAM", "1") == "1"
     # Bir platform önceki denemede başarılıysa tekrar paylaşma.
+    ig_error = None
     if ig_on and not it.get("instagram_id"):
         try:
             it["instagram_id"] = publish_instagram_reel(os.environ["IG_USER_ID"], path, caption(it, "instagram"),
                                                        ai=it.get("ai_visuals", True))
             print("Instagram Reels:", it["instagram_id"])
         except Exception as e:
-            errors.append(f"Instagram: {e}")
+            ig_error = e
+            print("Instagram dosya yüklemesi başarısız, Facebook videosunun adresiyle denenecek:", e)
         save(items)
     if fb_on and not it.get("facebook_id"):
         try:
@@ -233,6 +267,30 @@ def cmd_next() -> int:
             print("Facebook Reels:", it["facebook_id"])
         except Exception as e:
             errors.append(f"Facebook: {e}")
+        save(items)
+    if ig_on and not it.get("instagram_id") and it.get("facebook_id"):
+        # Yedek yol (14 Aralık 2026'da Instagram'ın dosya yüklemesi "Request processing failed" verdi):
+        # aynı video Facebook'ta yayında, onun mp4 adresini Instagram'a veriyoruz.
+        try:
+            time.sleep(20)  # Facebook'un videoyu işlemesi için kısa bekleme
+            src = facebook_video_source(it["facebook_id"])
+            it["instagram_id"] = publish_instagram_reel_url(os.environ["IG_USER_ID"], src, caption(it, "instagram"),
+                                                           ai=it.get("ai_visuals", True))
+            print("Instagram Reels (Facebook adresiyle):", it["instagram_id"])
+            ig_error = None
+        except Exception as e:
+            errors.append(f"Instagram: ilk deneme: {ig_error}; yedek yol: {e}")
+            ig_error = None
+        save(items)
+    if ig_error:
+        errors.append(f"Instagram: {ig_error}")
+    if ig_on and not it.get("instagram_id"):
+        # Instagram üst üste 3 kez reddederse sıra tıkanmasın: Facebook'ta yayındaysa geç, uyarı yine açılır.
+        it["ig_failures"] = it.get("ig_failures", 0) + 1
+        if it["ig_failures"] >= 3 and it.get("facebook_id"):
+            it["ig_skipped"] = True
+            it["posted"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            errors.append("Instagram 3 kez reddetti; bu Short sadece Facebook'ta kaldı, sıra devam ediyor.")
         save(items)
     if (not ig_on or it.get("instagram_id")) and (not fb_on or it.get("facebook_id")):
         it["posted"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
