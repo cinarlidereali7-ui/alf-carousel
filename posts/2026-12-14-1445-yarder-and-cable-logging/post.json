@@ -1,0 +1,130 @@
+{
+  "topic": "Yarder and cable logging",
+  "source": {
+    "title": "Yarder",
+    "url": "https://en.wikipedia.org/wiki/Yarder"
+  },
+  "photos": [
+    {
+      "title": "File:Steam-Yarder.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Steam-Yarder.jpg/1920px-Steam-Yarder.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Steam-Yarder.jpg",
+      "license": "Public domain",
+      "basis": "author died 70+ years ago (Commons PD-old category)",
+      "year": 1915,
+      "author": "Hume-Bennett Lumber Company",
+      "credit": "Johnston, Hank (1966). They Felled the Redwoods: A Saga of Rails and Flumes in the High Sierra. Fish Camp, California: S"
+    },
+    {
+      "title": "File:Surry Parker steam yarder (1912), image 001.jpeg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Surry_Parker_steam_yarder_%281912%29%2C_image_001.jpeg/1920px-Surry_Parker_steam_yarder_%281912%29%2C_image_001.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Surry_Parker_steam_yarder_(1912),_image_001.jpeg",
+      "license": "Public domain",
+      "basis": "anonymous, published 1912; FSEK 70 years from publication has passed",
+      "year": 1912,
+      "author": "",
+      "credit": ""
+    },
+    {
+      "title": "File:Anon - A walled yard with flower beds and green house - 5540.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Anon_-_A_walled_yard_with_flower_beds_and_green_house_-_5540.jpg/1920px-Anon_-_A_walled_yard_with_flower_beds_and_green_house_-_5540.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Anon_-_A_walled_yard_with_flower_beds_and_green_house_-_5540.jpg",
+      "license": "Public domain",
+      "basis": "author died 70+ years ago (Commons PD-old category)",
+      "year": 1850,
+      "author": "",
+      "credit": "https://www.abbottandholder-thelist.co.uk/"
+    }
+  ],
+  "post": {
+    "kicker": "Redwood forest · 1881",
+    "slides": [
+      {
+        "type": "cover",
+        "headline": "A Steam Yarder Pulled Logs From Four Points"
+      },
+      {
+        "type": "text",
+        "text": "A yarder is a machine that drags or flies logs from where they were cut to a gathering spot, using cables. It has an engine, drums and a spar, and makers turned out several versions, among them the swing yarder and the grapple yarder.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "The first yarders ran on steam and traveled on rail lines called dummylines. Crews skidded felled trees over to the tracks and put them on rail cars. Brands included Willamette, Skagit, Washington, Tyee and Lidgerwood.",
+        "with_photo": true
+      },
+      {
+        "type": "text",
+        "text": "Clyde Ironworks of Duluth, Minnesota built the Clyde yarder. The company had been called Northwestern Manufacturing until 1901. The machine looks bulky, but it could drag logs from four points at one time, on cables of about 1,000 feet each.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "The Clearwater yarder was made to ride on a truck. It's described as comparable to the Clyde, with stated figures of up to 800 feet of reach at 1,000 feet per minute.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "Loggers first used cable yarding in a redwood forest in 1881, and the rope then was manila. Wire rope came along in 1883. These days cable logging happens mostly on the west coast of North America.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "Where slopes are too steep for wheeled or tracked machines, a cable setup does the work. A swing yarder fits ground rising roughly 30 to 40 percent. Usually a grapple drops onto the log and shuts by cable, which spares workers from setting chokers, a dangerous job.",
+        "with_photo": true
+      },
+      {
+        "type": "end",
+        "text": "A swing yarder's boom turns on a large bearing, so the machine can park at a hill's edge and set logs beside it. A tower yarder has to sit farther back and needs a shovel to clear its logs."
+      }
+    ],
+    "caption": "Early yarders ran on steam and moved along dummyline railroads. A Clyde could drag logs from four points at once, on cables of about 1,000 feet each. Cable yarding reached a redwood forest in 1881 with manila rope, and wire rope was invented in 1883.",
+    "hashtags": [
+      "#logginghistory",
+      "#yarder",
+      "#cablelogging",
+      "#steamlogging",
+      "#redwoods",
+      "#forestryhistory"
+    ],
+    "image_queries": [
+      "steam yarder logging",
+      "Clyde Iron Works yarder Duluth",
+      "swing yarder grapple cable logging"
+    ],
+    "claims": [
+      "A yarder is a logging machine that uses cables to drag or fly logs from the stump to a gathering point.",
+      "A yarder generally has an engine, drums and a spar.",
+      "Yarders were made in several configurations, including the swing yarder and the grapple yarder.",
+      "The earliest yarders were driven by steam.",
+      "Early yarders moved along rail lines called dummylines.",
+      "Felled trees were skidded to the railroad and loaded on rail cars.",
+      "Popular brands included Willamette, Skagit, Washington, Tyee, Lidgerwood and Clyde.",
+      "Clyde Ironworks of Duluth, Minnesota built the Clyde yarder.",
+      "The company was previously Northwestern Manufacturing and took the Clyde Ironworks name in 1901.",
+      "The Clyde could pull logs from four different points simultaneously.",
+      "Each of its cables, called a lead, was roughly 1,000 feet long.",
+      "The Clearwater yarder was designed to be mounted on a truck.",
+      "The Clearwater was reportedly comparable to the Clyde.",
+      "The Clearwater is credited with hauling logs at up to 800 feet at 1,000 feet per minute.",
+      "Cable yarding was first used in a redwood forest in 1881, with manila rope.",
+      "Wire rope was invented in 1883.",
+      "Cable logging is used mainly on the west coast of North America.",
+      "Swing yarders suit steep ground, often a 30 to 40 percent incline.",
+      "Where ground is too steep for wheeled or tracked machines, a cable system is commonly rigged.",
+      "The most common rigging is a grapple that is lowered onto a log and closed through the cable system.",
+      "A grapple means workers in the setting don't have to attach chokers.",
+      "Choker setting is a dangerous occupation.",
+      "A swing yarder's boom and cables swing across a setting on a large slewing bearing without moving the machine.",
+      "A swing yarder can sit at the edge of a hill and set logs down beside it.",
+      "A tower yarder has to stand back from the hill's edge and needs a shovel to remove landed logs.",
+      "A swing machine doesn't need to be as tall as a tower yarder."
+    ],
+    "related_video_id": null,
+    "checked": true,
+    "source_line": "Text source: Wikipedia, \"Yarder\" (CC BY-SA). Photos: Hume-Bennett Lumber Company, public domain, via Wikimedia Commons."
+  },
+  "folder": "posts/2026-12-14-1445-yarder-and-cable-logging",
+  "teaser": false,
+  "sponsor": null
+}
