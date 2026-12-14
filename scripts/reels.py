@@ -228,19 +228,62 @@ def fb_repost(items: list[dict]) -> bool:
     return True
 
 
+CHANNEL_ID = "UCXl-SIUsn_MArTXEkt0VfmA"
+
+
+def _norm(t: str) -> str:
+    t = t.replace("&amp;", "&").replace("&#39;", "'").replace("&quot;", '"').replace("\u2019", "'")
+    return re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
+
+
+def youtube_shorts() -> dict[str, str]:
+    """Kanalın YouTube'da yayınlanmış Short'ları: {normalize başlık: yayın zamanı}."""
+    url = f"https://www.youtube.com/feeds/videos.xml?playlist_id=UUSH{CHANNEL_ID[2:]}"
+    r = requests.get(url, timeout=30)
+    r.raise_for_status()
+    out = {}
+    for m in re.finditer(r"<entry>.*?<title>(.*?)</title>.*?<published>(.*?)</published>", r.text, re.S):
+        out[_norm(m.group(1))] = m.group(2)
+    return out
+
+
+def next_from_youtube(items: list[dict]) -> dict | None:
+    """Tatyana'nın YouTube düzenini takip et: YouTube'da yayınlanmış ama bizde henüz paylaşılmamış
+    ilk Short (YouTube yayın sırasına göre). YouTube'da yoksa paylaşılmaz; Tatyana ara verirse biz de veririz."""
+    yt = youtube_shorts()
+    ready = [(yt[_norm(i["yt_title"])], n, i) for n, i in enumerate(items)
+             if i.get("yt_title") and not i.get("posted") and _norm(i["yt_title"]) in yt and video_path(i)]
+    if not ready:
+        return None
+    return sorted(ready, key=lambda x: (x[0], x[1]))[0][2]
+
+
 def cmd_next() -> int:
     items = load()
     if fb_repost(items):
         return 0
-    # Tatyana'nın takvimi: iki günde bir Short. Elle çalıştırmada (FORCE=1) bu bekleme atlanır.
-    it = next_item(items)
+    # 15 Aralık 2026'dan beri: Reels, Tatyana'nın YouTube'a yüklediği Short'ları takip eder.
+    # Bir Short YouTube'da çıktığı gün (akşam kontrolünde) Instagram ve Facebook'a da gider.
+    # Elle çalıştırmada ONLY_ID verilirse o Short paylaşılır (YouTube beklenmez).
+    only = os.environ.get("ONLY_ID", "").strip()
+    if only:
+        it = next((i for i in items if i["id"] == only and not i.get("posted")), None)
+    elif any(i.get("yt_title") for i in items if not i.get("posted")):
+        it = next_from_youtube(items)
+        if not it:
+            print("YouTube'da yeni çıkan ve bizde paylaşılmamış Short yok; bugün Reels yok.")
+            return 0
+    else:
+        it = next_item(items)
     if not it:
         print("Paylaşılacak Short yok (sıra boş ya da dosyası yüklenmemiş).")
         return 0
+    # YouTube'u takip eden Short'larda takvimi YouTube belirler, 44 saat beklemesi uygulanmaz.
+    follows_youtube = bool(it.get("yt_title"))
     # Bir Short'a özel bekleme süresi verilebilir (min_hours), yoksa varsayılan 44 saat: Tatyana YouTube'a iki günde bir Short yüklüyor, Reels de aynı düzende çıkar.
     min_hours = float(it.get("min_hours") or os.environ.get("REELS_MIN_HOURS", "44"))
     h = hours_since_last(items)
-    if os.environ.get("FORCE") != "1" and h is not None and h < min_hours:
+    if os.environ.get("FORCE") != "1" and not follows_youtube and h is not None and h < min_hours:
         print(f"Son Reels {h:.0f} saat önce paylaşıldı, {min_hours:.0f} saat dolmadan yenisi paylaşılmaz.")
         return 0
     path = video_path(it)
