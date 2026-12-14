@@ -2,8 +2,8 @@ name: Reels paylas
 
 on:
   schedule:
-    # Her gün 17:31 UTC (Türkiye 20:31, ABD Doğu 12:31) bakar; son Reels'ten 44 saat geçtiyse
-    # sıradakini paylaşır. Böylece Tatyana'nın YouTube düzeni gibi iki günde bir Reels çıkar.
+    # Her gün 17:31 UTC (Türkiye 20:31, ABD Doğu 12:31) bakar: Tatyana'nın o gün (veya daha önce)
+    # YouTube'a yüklediği ve bizde henüz çıkmamış Short varsa Instagram ve Facebook'a paylaşır.
     - cron: "31 17 * * *"
   workflow_dispatch:
     inputs:
@@ -13,6 +13,10 @@ on:
         default: status
         type: choice
         options: [status, publish]
+      only_id:
+        description: "İstersen belirli bir Short'un kodu (ör. cass2_steep_enough_to_run_away). Boşsa YouTube'u takip eder."
+        required: false
+        default: ""
 
 concurrency:
   group: post
@@ -37,6 +41,7 @@ jobs:
       PUBLISH_INSTAGRAM: ${{ vars.PUBLISH_INSTAGRAM || '1' }}
       MODE: ${{ github.event.inputs.mode || 'publish' }}
       FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+      ONLY_ID: ${{ github.event.inputs.only_id || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
