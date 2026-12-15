@@ -1,0 +1,125 @@
+{
+  "topic": "McGiffert log loader",
+  "source": {
+    "title": "Logging",
+    "url": "https://en.wikipedia.org/wiki/Logging"
+  },
+  "photos": [
+    {
+      "title": "File:Winter in Montgomery, circa 1880s - DPLA - a85550daf546d80511282cac549cefaa.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Winter_in_Montgomery%2C_circa_1880s_-_DPLA_-_a85550daf546d80511282cac549cefaa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Winter_in_Montgomery,_circa_1880s_-_DPLA_-_a85550daf546d80511282cac549cefaa.jpg",
+      "license": "Public domain",
+      "basis": "made in 1880; any photographer died long before 1956",
+      "year": 1880,
+      "author": "",
+      "credit": "Catalog record"
+    },
+    {
+      "title": "File:Logging train loaded with logs, ca.1900 (CHS-2020).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Logging_train_loaded_with_logs%2C_ca.1900_%28CHS-2020%29.jpg/1920px-Logging_train_loaded_with_logs%2C_ca.1900_%28CHS-2020%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Logging_train_loaded_with_logs,_ca.1900_(CHS-2020).jpg",
+      "license": "Public domain",
+      "basis": "anonymous, published 1900; FSEK 70 years from publication has passed",
+      "year": 1900,
+      "author": "",
+      "credit": "http://digitallibrary.usc.edu/cdm/ref/collection/p15799coll65/id/11658"
+    },
+    {
+      "title": "File:Photograph of Logging Scene - NARA - 2129319.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Photograph_of_Logging_Scene_-_NARA_-_2129319.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Photograph_of_Logging_Scene_-_NARA_-_2129319.jpg",
+      "license": "Public domain",
+      "basis": "anonymous, published 1900; FSEK 70 years from publication has passed",
+      "year": 1900,
+      "author": "",
+      "credit": "U.S. National Archives and Records Administration"
+    }
+  ],
+  "post": {
+    "kicker": "Railroad logging era · 1880s to World War II",
+    "slides": [
+      {
+        "type": "cover",
+        "headline": "Logging Wheels Stood 24 Feet High"
+      },
+      {
+        "type": "text",
+        "text": "The source divides logging history into three eras, all tied to how timber got out of remote country. The first ran until the 1880s, the railroad era lasted from the 1880s to World War II, and a mechanized era began after the war.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "Before the 1880s, floating logs down a river to a sawmill or paper mill was the cheapest and most common method. It went by the names log driving and timber rafting. Some logs held so much resin that they sank, and those were called deadheads.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "Another way to move logs was the high-wheel loader, which rode on wheels taller than ten feet. Oxen pulled these rigs at first. They appear in the pre-1880s period and again in the railroad years, working beside the trains.",
+        "with_photo": true
+      },
+      {
+        "type": "text",
+        "text": "Steam-powered machinery and railroads came into logging in the 1880s. Rail lines were built into remote forest areas, and logs moved out of them more efficiently than before. High-wheel loaders, tractors and log flumes often backed up the railroads.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "The largest high-wheel loader was the Bunyan Buggie, built in 1960 for service in California. Its wheels stood 24 feet high, which is 7.3 metres. That date falls after the railroad era the source describes, which ends with World War II.",
+        "with_photo": true
+      },
+      {
+        "type": "text",
+        "text": "After World War II, chainsaws, diesel trucks and Caterpillar tractors made railroad logging obsolete. New roads were built to reach remote forests. In US National Forests and designated wilderness, road building has been restricted to limit erosion in riparian zones.",
+        "with_photo": false
+      },
+      {
+        "type": "end",
+        "text": "Today yarders and skyline systems gather logs from steep terrain, and helicopters are used for heli-logging to limit environmental impact. Horse logging and ox logging still exist, though they have mostly been superseded."
+      }
+    ],
+    "caption": "Logs went down rivers first, then out by rail from the 1880s until World War II. Afterward chainsaws, diesel trucks and Caterpillar tractors made railroad logging obsolete. The largest high-wheel loader, the Bunyan Buggie, had wheels 24 feet high.",
+    "hashtags": [
+      "#logginghistory",
+      "#railroadlogging",
+      "#forestry",
+      "#highwheelloader",
+      "#timberindustry",
+      "#americanhistory"
+    ],
+    "image_queries": [
+      "McGiffert log loader",
+      "high wheel logging loader",
+      "logging railroad skeleton car"
+    ],
+    "claims": [
+      "The source divides logging history into three eras: manual before the 1880s, railroad from the 1880s to World War II, and modern mechanized after the war.",
+      "Logging methods changed over time, driven by advances in moving timber from remote areas to markets.",
+      "Before the 1880s, floating logs down rivers to sawmills or paper mills was the cheapest and most common method.",
+      "Floating logs downstream was known as log driving or timber rafting.",
+      "Some logs with high resin content sank and were known as deadheads.",
+      "High-wheel loaders had wheels over ten feet tall.",
+      "High-wheel loaders were initially pulled by oxen.",
+      "High-wheel loaders are mentioned in both the pre-1880s era and the railroad era.",
+      "The 1880s brought railroads and steam-powered machinery to logging.",
+      "Railroads were built into remote forest areas and moved logs more efficiently.",
+      "Railroad logging was often supported by high-wheel loaders, tractors and log flumes.",
+      "The Bunyan Buggie was the largest high-wheel loader.",
+      "The Bunyan Buggie was built in 1960 for service in California.",
+      "The Bunyan Buggie had wheels 24 feet (7.3 m) high.",
+      "The railroad era ran from the 1880s to World War II.",
+      "After World War II, chainsaws, diesel trucks and Caterpillar tractors made railroad-based logging obsolete.",
+      "New roads were built to access remote forests after the war.",
+      "In US National Forests and designated wilderness, road building has been restricted to minimize impacts such as erosion in riparian zones.",
+      "Yarders and skyline systems are used today to gather logs from steep terrain.",
+      "Helicopters are used for heli-logging to minimize environmental impact.",
+      "Horse logging and ox logging still exist but are mostly superseded."
+    ],
+    "related_video_id": "9YWOqlNyOOM",
+    "checked": true,
+    "source_line": "Text source: Wikipedia, \"Logging\" (CC BY-SA). Photos: public domain, via Wikimedia Commons."
+  },
+  "folder": "posts/2026-12-15-0036-mcgiffert-log-loader",
+  "teaser": true,
+  "sponsor": null
+}
