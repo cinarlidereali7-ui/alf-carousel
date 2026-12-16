@@ -1,0 +1,112 @@
+{
+  "topic": "Doghole ports",
+  "source": {
+    "title": "Big Sur",
+    "url": "https://en.wikipedia.org/wiki/Big_Sur"
+  },
+  "photos": [
+    {
+      "title": "File:Emory-Brownsville.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Emory-Brownsville.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Emory-Brownsville.jpg",
+      "license": "Public domain",
+      "basis": "made in 1857; any photographer died long before 1956",
+      "year": 1857,
+      "author": "",
+      "credit": "\"United States and Mexican Boundary Survey. Report of William H. Emory ....\" Washington. 1857. Volume I. P. 60. Library "
+    },
+    {
+      "title": "File:Execution of Louis XVI.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Execution_of_Louis_XVI.jpg/1920px-Execution_of_Louis_XVI.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Execution_of_Louis_XVI.jpg",
+      "license": "Public domain",
+      "basis": "author died 70+ years ago (Commons PD-old category)",
+      "year": 1794,
+      "author": "",
+      "credit": "Bibliothèque nationale de France"
+    }
+  ],
+  "post": {
+    "note": "The source text is about Big Sur and never mentions logging or doghole ports, so the post stays on Big Sur's isolation and its highway. A doghole ports post would need a source that covers them. No video is matched for the same reason.",
+    "kicker": "Big Sur, California · 1937",
+    "slides": [
+      {
+        "type": "cover",
+        "headline": "Big Sur's Highway Took 18 Years to Build"
+      },
+      {
+        "type": "text",
+        "text": "Big Sur is a stretch of California's Central Coast where the Santa Lucia Mountains drop steeply into the Pacific. Nobody has drawn official lines around it. The usual description follows 71 miles of State Route 1, from Malpaso Creek in the north to San Carpóforo Creek in the south.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "On September 13, 1769, the Portolá expedition reached a canyon called San Carpóforo, close to where San Simeon sits today. The coastal terrain was too difficult to get through, so the party swung inland through the San Antonio and Salinas Valleys and came out at Monterey Bay.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "Spanish speakers called the little-explored coast south of Monterey el país grande del sur, and later trimmed it to el sur grande. Homesteaders who spoke English petitioned the Post Office to drop the name Arbolado, and a rubber stamp reading Big Sur came back on March 6, 1915.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "Before the highway existed, people on the south coast had little contact with their neighbors to the north. The Harlan family, homesteaders at Lucia, 9 miles south of Slates Hot Springs, described Big Sur as miles and miles north of them.",
+        "with_photo": true
+      },
+      {
+        "type": "text",
+        "text": "The Carmel–San Simeon Highway, now part of State Route 1, was finished in 1937 after 18 years of construction. Until then the region was among the hardest places to reach in the whole country. The road winds along steep sea cliffs, and landslides have closed it more than 55 times.",
+        "with_photo": true
+      },
+      {
+        "type": "text",
+        "text": "In May 2017 a slide of about 2,000,000 cubic feet blocked the highway at Mud Creek, close to the San Luis Obispo County line. The road reopened on July 18, 2018.",
+        "with_photo": false
+      },
+      {
+        "type": "end",
+        "text": "About 1,800 to 2,000 people live on the Big Sur coast year-round, in four small settlements. Visitors number somewhere between 4.5 and 7 million a year."
+      }
+    ],
+    "caption": "It took 18 years to finish the Carmel–San Simeon Highway through Big Sur, and it opened in 1937. Before that, people on the south coast saw little of their neighbors to the north. Landslides have closed the road more than 55 times, and a 2017 slide at Mud Creek kept it blocked until July 2018.",
+    "hashtags": [
+      "#BigSur",
+      "#CaliforniaHistory",
+      "#Highway1",
+      "#CentralCoast",
+      "#SantaLuciaMountains"
+    ],
+    "image_queries": [
+      "Big Sur coast historical photo",
+      "Carmel San Simeon Highway construction 1930s",
+      "Bixby Creek Bridge 1930s"
+    ],
+    "claims": [
+      "Big Sur is a mountainous section of California's Central Coast where the Santa Lucia Mountains rise abruptly from the Pacific.",
+      "The region has no specific boundaries.",
+      "It is generally considered to include a 71-mile segment of State Route 1 between Malpaso Creek in the north and San Carpóforo Creek in the south.",
+      "The Portolá expedition arrived at San Carpóforo Canyon, near present-day San Simeon, on September 13, 1769.",
+      "Unable to get through the difficult terrain along the coast, the expedition detoured inland through the San Antonio and Salinas Valleys before reaching Monterey Bay.",
+      "The Spanish called the relatively unexplored coast south of Monterey el país grande del sur, often shortened to el sur grande.",
+      "English-speaking homesteaders petitioned the US Post Office to change the name of their post office from Arbolado to Big Sur.",
+      "The rubber stamp with the name Big Sur was returned on March 6, 1915.",
+      "Before Highway 1 was built, residents on the south coast had little contact with residents to the north.",
+      "The Harlan family homesteaded the Lucia region, 9 miles south of Slates Hot Springs, and said Big Sur was miles and miles to the north of them.",
+      "The Carmel–San Simeon Highway, now signed as part of State Route 1, was completed in 1937 after 18 years of construction.",
+      "The region remained one of the most inaccessible areas of California and the United States until the highway was completed.",
+      "The road is often cut into the face of towering seaside cliffs.",
+      "The highway has been closed more than 55 times by landslides.",
+      "In May 2017 a 2,000,000-cubic-foot slide blocked the highway at Mud Creek, near the San Luis Obispo County line.",
+      "The road was reopened on July 18, 2018.",
+      "The Big Sur coast has between 1,800 and 2,000 year-round residents, scattered among four small settlements.",
+      "Big Sur receives 4.5 to 7 million visitors annually."
+    ],
+    "related_video_id": null,
+    "checked": true,
+    "source_line": "Text source: Wikipedia, \"Big Sur\" (CC BY-SA). Photos: public domain, via Wikimedia Commons."
+  },
+  "folder": "posts/2026-12-16-2354-doghole-ports",
+  "teaser": false,
+  "sponsor": null
+}
