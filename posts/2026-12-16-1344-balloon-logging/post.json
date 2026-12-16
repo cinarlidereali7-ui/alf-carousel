@@ -1,0 +1,127 @@
+{
+  "topic": "Balloon logging",
+  "source": {
+    "title": "Hot air balloon",
+    "url": "https://en.wikipedia.org/wiki/Hot_air_balloon"
+  },
+  "photos": [
+    {
+      "title": "File:1900 Olympic Ballooning - Pelouse p 252 of Report on Exposition Universelle.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/1900_Olympic_Ballooning_-_Pelouse_p_252_of_Report_on_Exposition_Universelle.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:1900_Olympic_Ballooning_-_Pelouse_p_252_of_Report_on_Exposition_Universelle.png",
+      "license": "Public domain",
+      "basis": "author died 70+ years ago (Commons PD-old category)",
+      "year": 1902,
+      "author": "",
+      "credit": "Exposition Universelle Internationale de 1900 a Paris. Concours Internationaux D'Exercices Physiques et de Sports. Rappo"
+    },
+    {
+      "title": "File:\"Montgolfier's Balloon\" detail, Aeronautics2 (cropped).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/%22Montgolfier%27s_Balloon%22_detail%2C_Aeronautics2_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:%22Montgolfier%27s_Balloon%22_detail,_Aeronautics2_(cropped).jpg",
+      "license": "Public domain",
+      "basis": "made in 1818; any photographer died long before 1956",
+      "year": 1818,
+      "author": "",
+      "credit": "This image  is available from the United States Library of Congress's Prints and Photographs division under the digital "
+    },
+    {
+      "title": "File:Aeronautics2.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Aeronautics2.jpg/1920px-Aeronautics2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Aeronautics2.jpg",
+      "license": "Public domain",
+      "basis": "made in 1818; any photographer died long before 1956",
+      "year": 1818,
+      "author": "",
+      "credit": "This image  is available from the United States Library of Congress's Prints and Photographs division under the digital "
+    }
+  ],
+  "post": {
+    "kicker": "Annonay, France · 1783",
+    "slides": [
+      {
+        "type": "cover",
+        "headline": "The First Balloon Passenger Rose 85 Feet"
+      },
+      {
+        "type": "text",
+        "text": "Joseph-Michel and Jacques-Étienne Montgolfier built their hot-air balloon in Annonay, in the Ardèche region of France. On September 19, 1783, they showed it to the public with nobody aboard, and it flew for 10 minutes. Animals went up next, before any person.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "The first person went up on October 15, 1783. Jean-François Pilâtre de Rozier made at least one flight on a tether, rising out of the Reveillon workshop's yard in the Faubourg Saint-Antoine. Later that day he reached 26 meters, about 85 feet, which was all the rope allowed.",
+        "with_photo": true
+      },
+      {
+        "type": "text",
+        "text": "A few weeks later, on November 21, 1783, the first free flight with people aboard took off in Paris. King Louis XVI had wanted condemned prisoners to go first. De Rozier and the Marquis François d'Arlandes asked for the job instead, and the request was granted.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "The bag, called the envelope, holds heated air, which is lighter than the cooler air around it, so the whole thing floats. Passengers ride in a basket below, along with a burner that usually runs on propane. The bottom of the envelope can stay open, because the pressure inside matches the pressure outside.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "Ed Yost and Jim Winker developed the modern hot air balloon, with its own heat source on board, starting in the 1950s. Their first successful flight came on October 22, 1960. Today the envelopes are usually nylon, and the baskets are woven wicker or rattan. Most flights are for recreation.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "On November 26, 2005, Vijaypat Singhania took a hot air balloon to 21,027 meters, or 68,986 feet. He lifted off in downtown Mumbai and came down 240 km south, at Panchale. The record before his, 19,811 meters, belonged to Per Lindstrand, set in Plano, Texas, in 1988.",
+        "with_photo": false
+      },
+      {
+        "type": "end",
+        "text": "Bertrand Piccard and Brian Jones flew the Breitling Orbiter 3 out of Château-d'Oex, Switzerland, starting March 1, 1999. They came down in Egypt's desert about 500 km below Cairo, after 19 days and 21 hours plus 55 minutes. Nobody had circled the globe in a balloon without stopping before.",
+        "with_photo": false
+      }
+    ],
+    "caption": "The first free flight with people aboard happened in Paris in 1783, in a craft the Montgolfier brothers built. Pilâtre de Rozier went up first on a tether, reaching 85 feet, and a few weeks later he and the Marquis d'Arlandes flew free. This post covers how those early balloons worked and how far they have gone since.",
+    "hashtags": [
+      "#hotairballoon",
+      "#balloonhistory",
+      "#Montgolfier",
+      "#aviationhistory",
+      "#ballooning"
+    ],
+    "image_queries": [
+      "Montgolfier balloon 1783",
+      "Pilatre de Rozier balloon flight",
+      "Annonay Montgolfier first flight"
+    ],
+    "claims": [
+      "Joseph-Michel and Jacques-Étienne Montgolfier developed a hot-air balloon in Annonay, Ardèche, France.",
+      "They demonstrated it publicly on September 19, 1783, in an unmanned flight lasting 10 minutes.",
+      "They experimented with animals before arranging a human flight.",
+      "On October 15, 1783, Jean-François Pilâtre de Rozier made at least one tethered flight at the Reveillon workshop in the Faubourg Saint-Antoine.",
+      "Later that day he reached 26 m (85 ft), the length of the tether.",
+      "The first free flight with human passengers was on November 21, 1783, in Paris.",
+      "King Louis XVI had decreed that condemned criminals would be the first pilots.",
+      "De Rozier and Marquis François d'Arlandes successfully petitioned for the honor.",
+      "The envelope holds heated air, which is less dense than the colder air outside, making it buoyant.",
+      "A basket carries passengers and a burner, in most cases a propane flame.",
+      "The envelope does not need to be sealed at the bottom because the air inside is at about the same pressure as the air outside.",
+      "Modern hot air balloons with an onboard heat source were developed by Ed Yost and Jim Winker beginning in the 1950s.",
+      "Their work led to the first successful flight on October 22, 1960.",
+      "Modern envelopes are generally nylon.",
+      "Baskets are commonly made of woven wicker or rattan.",
+      "Hot air balloons are used primarily for recreation today.",
+      "On November 26, 2005, Vijaypat Singhania set the altitude record at 21,027 m (68,986 ft).",
+      "He took off from downtown Mumbai and landed 240 km south in Panchale.",
+      "The previous record of 19,811 m was set by Per Lindstrand on June 6, 1988, in Plano, Texas.",
+      "The Breitling Orbiter 3 was flown by Bertrand Piccard and Brian Jones.",
+      "It departed Château-d'Oex, Switzerland, on March 1, 1999, and came down in the Egyptian desert about 500 km south of Cairo.",
+      "The trip took 19 days, 21 hours and 55 minutes.",
+      "It was the first nonstop balloon trip around the world."
+    ],
+    "related_video_id": null,
+    "checked": true,
+    "source_line": "Text source: Wikipedia, \"Hot air balloon\" (CC BY-SA). Photos: public domain, via Wikimedia Commons."
+  },
+  "folder": "posts/2026-12-16-1344-balloon-logging",
+  "teaser": false,
+  "sponsor": null
+}

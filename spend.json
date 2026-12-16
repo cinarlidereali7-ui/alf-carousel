@@ -558,5 +558,89 @@
     "model": "claude-sonnet-5-5",
     "in": 4209,
     "out": 667
+  },
+  {
+    "date": "2026-12-16",
+    "purpose": "prepare",
+    "model": "claude-sonnet-5-5",
+    "in": 7883,
+    "out": 5061
+  },
+  {
+    "date": "2026-12-16",
+    "purpose": "prepare",
+    "model": "claude-sonnet-5-5",
+    "in": 6132,
+    "out": 721
+  },
+  {
+    "date": "2026-12-16",
+    "purpose": "prepare",
+    "model": "claude-sonnet-5-5",
+    "in": 10078,
+    "out": 7060
+  },
+  {
+    "date": "2026-12-16",
+    "purpose": "prepare",
+    "model": "claude-sonnet-5-5",
+    "in": 6114,
+    "out": 773
+  },
+  {
+    "date": "2026-12-16",
+    "purpose": "prepare",
+    "model": "claude-sonnet-5-5",
+    "in": 6916,
+    "out": 5500
+  },
+  {
+    "date": "2026-12-16",
+    "purpose": "prepare",
+    "model": "claude-sonnet-5-5",
+    "in": 5112,
+    "out": 825
+  },
+  {
+    "date": "2026-12-16",
+    "purpose": "prepare",
+    "model": "claude-sonnet-5-5",
+    "in": 8935,
+    "out": 6388
+  },
+  {
+    "date": "2026-12-16",
+    "purpose": "prepare",
+    "model": "claude-sonnet-5-5",
+    "in": 5098,
+    "out": 605
+  },
+  {
+    "date": "2026-12-16",
+    "purpose": "prepare",
+    "model": "claude-sonnet-5-5",
+    "in": 7647,
+    "out": 3953
+  },
+  {
+    "date": "2026-12-16",
+    "purpose": "prepare",
+    "model": "claude-sonnet-5-5",
+    "in": 5907,
+    "out": 627
+  },
+  {
+    "date": "2026-12-16",
+    "purpose": "prepare",
+    "model": "claude-sonnet-5-5",
+    "in": 9629,
+    "out": 3382
+  },
+  {
+    "date": "2026-12-16",
+    "purpose": "prepare",
+    "model": "claude-sonnet-5-5",
+    "in": 5911,
+    "out": 641
   }
 ]
