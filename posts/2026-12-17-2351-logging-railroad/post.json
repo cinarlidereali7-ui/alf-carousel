@@ -1,0 +1,124 @@
+{
+  "topic": "Logging railroad",
+  "source": {
+    "title": "Forest railway",
+    "url": "https://en.wikipedia.org/wiki/Forest_railway"
+  },
+  "photos": [
+    {
+      "title": "File:\"Perdido\", a pole road locomotive.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/%22Perdido%22%2C_a_pole_road_locomotive.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:%22Perdido%22,_a_pole_road_locomotive.jpg",
+      "license": "Public domain",
+      "basis": "anonymous, published 1886; FSEK 70 years from publication has passed",
+      "year": 1886,
+      "author": "",
+      "credit": "Original publication: \"The Engineer\" magazine\n\nImmediate source: \"Trains\" magazine, February 1948"
+    },
+    {
+      "title": "File:Early-Shay.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Early-Shay.jpg/1920px-Early-Shay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Early-Shay.jpg",
+      "license": "Public domain",
+      "basis": "author died 70+ years ago (Commons PD-old category)",
+      "year": 1906,
+      "author": "",
+      "credit": "Harbor Springs, Michigan, circa 1906. \"Excursion logging train.\" 8x10 inch dry plate glass negative, Detroit Publishing "
+    },
+    {
+      "title": "File:CPL Train Moshannon SF.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/CPL_Train_Moshannon_SF.jpg/1920px-CPL_Train_Moshannon_SF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:CPL_Train_Moshannon_SF.jpg",
+      "license": "Public domain",
+      "basis": "anonymous, published 1911; FSEK 70 years from publication has passed",
+      "year": 1911,
+      "author": "",
+      "credit": "The Moshannon State Forest Public Use Map, Pennsylvania Department of Conservation and Natural Resources, Bureau of Fore"
+    }
+  ],
+  "post": {
+    "kicker": "Southeastern United States · late 1800s",
+    "slides": [
+      {
+        "type": "cover",
+        "headline": "Railroads Laid With Logs Instead of Steel"
+      },
+      {
+        "type": "text",
+        "text": "Before railways, loggers floated timber down rivers, either loose or tied into rafts. It worked badly. Wood got battered along the way, floods carried some of it off, and shallow stretches left logs stuck. In mountain country there often wasn't a usable river at all.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "Horses pulling wagons on wooden rails were in use from the 18th century. Once the steam locomotive and steel rails arrived, forestry took them up fairly quickly. Narrow gauge was the usual choice in the woods. It needed less room, was lighter and easier to build, and the track could curve tightly.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "Some forests were big enough, or their trees large enough, to justify standard gauge lines used only for logging. The northwestern US had such lines. Geared locomotives like the Shay and the Climax were developed to pull hard on rough track.",
+        "with_photo": true
+      },
+      {
+        "type": "text",
+        "text": "Sometimes a line was expected to last only a short while, or the country was too hard to reach. Loggers then skipped steel rails and sleepers and laid logs in the ground as a pole road, which saved on cost and hauling.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "Pole roads could get long. Several in the southeastern United States ran as far as 20 miles (32 km) by the end of the 1800s. The locomotives that worked them were steam engines built specifically for the job.",
+        "with_photo": true
+      },
+      {
+        "type": "text",
+        "text": "Some routes needed no engine on the way down. Loaded wagons rolled downhill under gravity, held in check, and foresters rode along as brakemen, which sometimes put them at real risk. Horses hauled the empties back up. Diesel and petrol locomotives came later and mostly ended animal hauling.",
+        "with_photo": false
+      },
+      {
+        "type": "end",
+        "text": "By the end of the 1960s, forest railways had practically vanished from western Europe, and roads were often built on the old trackbeds. Hungary still has several in service, some carrying tourists, and Russia has a few.",
+        "with_photo": false
+      }
+    ],
+    "caption": "Loggers who couldn't justify steel rails sometimes laid logs in the ground and ran a railroad on those. Several pole roads in the southeastern US stretched up to 20 miles by the end of the 1800s, worked by steam locomotives built for the purpose. Here's how logging railroads grew out of river drives, horse wagonways and gravity runs.",
+    "hashtags": [
+      "#logginghistory",
+      "#poleroad",
+      "#loggingrailroad",
+      "#shaylocomotive",
+      "#forestrailway",
+      "#steamlocomotive"
+    ],
+    "image_queries": [
+      "pole road logging railroad",
+      "Shay locomotive logging train",
+      "narrow gauge logging railway log cars"
+    ],
+    "claims": [
+      "Before railways, logs were moved from forests down rivers, either loose or on wooden rafts.",
+      "River transport damaged wood, lost some in floods and left some stranded in shallow water.",
+      "Suitable rivers were often unavailable in mountainous terrain.",
+      "Simple wagonways using horses and wooden rails were used from the 18th century.",
+      "The steam locomotive and steel rails soon came to be used in forestry.",
+      "Narrow-gauge railways were preferred in forests because they took up less space, were lighter and easier to build, and allowed tight curves.",
+      "In very large forests or forests with unusually large trees, such as in the northwestern US, extensive standard-gauge lines were built exclusively for forestry.",
+      "Geared locomotives such as the Shay and Climax were developed for high tractive effort on rough track.",
+      "When a railway was very short-term or the region very hard to reach, logs were often laid in the ground as a pole road instead of steel rails and sleepers.",
+      "Several pole roads in the southeastern United States extended up to 20 miles (32 km) at the end of the nineteenth century.",
+      "Those pole roads used purpose-built steam locomotives.",
+      "Diesel and petrol locomotives were used later and largely ended animal-hauled transport on forest railways.",
+      "Some routes used only gravity, with loaded wagons rolling downhill in a controlled way.",
+      "Foresters rode these wagons as brakemen, at some risk to their lives on occasions.",
+      "Empty wagons were hauled uphill by horses.",
+      "By the end of the 1960s forest railways had practically disappeared from western Europe.",
+      "Roads were often laid on the old trackbeds in western Europe.",
+      "Several forest railways in Hungary are in active service today, and some carry tourists.",
+      "Russia still has some forest railways today."
+    ],
+    "related_video_id": "scRzEWn3-pc",
+    "checked": true,
+    "source_line": "Text source: Wikipedia, \"Forest railway\" (CC BY-SA). Photos: public domain, via Wikimedia Commons."
+  },
+  "folder": "posts/2026-12-17-2351-logging-railroad",
+  "teaser": false,
+  "sponsor": null
+}
