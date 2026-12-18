@@ -726,5 +726,33 @@
     "model": "claude-sonnet-5-5",
     "in": 4170,
     "out": 556
+  },
+  {
+    "date": "2026-12-18",
+    "purpose": "prepare",
+    "model": "claude-sonnet-5-5",
+    "in": 5506,
+    "out": 5085
+  },
+  {
+    "date": "2026-12-18",
+    "purpose": "prepare",
+    "model": "claude-sonnet-5-5",
+    "in": 3762,
+    "out": 672
+  },
+  {
+    "date": "2026-12-18",
+    "purpose": "prepare",
+    "model": "claude-sonnet-5-5",
+    "in": 7793,
+    "out": 3647
+  },
+  {
+    "date": "2026-12-18",
+    "purpose": "prepare",
+    "model": "claude-sonnet-5-5",
+    "in": 3761,
+    "out": 653
   }
 ]
