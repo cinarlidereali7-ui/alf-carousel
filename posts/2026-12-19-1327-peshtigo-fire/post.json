@@ -1,0 +1,114 @@
+{
+  "topic": "Peshtigo fire",
+  "source": {
+    "title": "Peshtigo fire",
+    "url": "https://en.wikipedia.org/wiki/Peshtigo_fire"
+  },
+  "photos": [
+    {
+      "title": "File:The Peshtigo Fire showing people seeking refuge in the Peshtigo River.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/The_Peshtigo_Fire_showing_people_seeking_refuge_in_the_Peshtigo_River.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:The_Peshtigo_Fire_showing_people_seeking_refuge_in_the_Peshtigo_River.jpg",
+      "license": "Public domain",
+      "basis": "made in 1871; any photographer died long before 1956",
+      "year": 1871,
+      "author": "G. J. Tisdale",
+      "credit": "Peshtigo Fire museum"
+    }
+  ],
+  "post": {
+    "kicker": "Peshtigo, Wisconsin · 1871",
+    "slides": [
+      {
+        "type": "cover",
+        "headline": "Peshtigo Burned the Same Day as Chicago"
+      },
+      {
+        "type": "text",
+        "text": "On October 8, 1871, fire swept through northeastern Wisconsin, much of the southern Door Peninsula and parts of Michigan's Upper Peninsula. Peshtigo, home to about 1,700 people, was the largest town affected. About 1.2 million acres burned. Chicago's great fire came the same day, yet Peshtigo's killed at least five times as many.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "Burning was a common way to clear forest for farms and railroad construction, and the summer had left everything tinder dry. On October 8 an eastward-moving cold front raised the wind and several of those fires merged. Since 1883 some have blamed fragments of Biela's Comet, yet the fires already burning were enough.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "Gess and Lutz put a firestorm's flames at 2,000 degrees Fahrenheit or hotter, pushed along by winds of 110 miles per hour or more. Rev. Peter Pernin, who wrote an eyewitness account, said the fire seemed to leap the Peshtigo River using the bridges and rising air, then burned both sides of the town.",
+        "with_photo": true
+      },
+      {
+        "type": "text",
+        "text": "Survivors described a fire whirl, compared to a tornado, that lifted rail cars and houses off the ground. Many escaped into the Peshtigo River or wells, though some drowned and others died of hypothermia. At Williamsonville, only 19 of 76 residents lived, and the village was never rebuilt.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "Nobody has pinned down the death toll, since the local records burned. Estimates run from 1,200 to 2,400. A report to the Wisconsin Legislature in 1873 named 1,182 dead or missing, and the town had 1,749 residents in 1870. More than 350 bodies went into one mass grave because nobody remained who could name them.",
+        "with_photo": true
+      },
+      {
+        "type": "text",
+        "text": "Rutkow wrote in 2012 that the fire barely altered lumber industry practice or the way settlers lived among the trees. Over the following decades industrial logging increased, and so did forest fires. Wisconsin had major fires in nine years between 1880 and 1936, and losing half a million acres in a year was not unusual.",
+        "with_photo": false
+      },
+      {
+        "type": "end",
+        "text": "Peshtigo has roughly 3,500 residents today. The Peshtigo Fire Museum sits just west of U.S. Highway 41 with a graveyard for the victims, and a memorial was dedicated at the river bridge on October 8, 2012."
+      }
+    ],
+    "caption": "On October 8, 1871, a firestorm tore through northeastern Wisconsin and killed somewhere between 1,200 and 2,400 people, depending on which estimate you trust. Chicago burned the same day and gets most of the attention, though Peshtigo's fire killed at least five times as many. The local records burned too, so the exact toll is still debated.",
+    "hashtags": [
+      "#logginghistory",
+      "#peshtigofire",
+      "#wisconsinhistory",
+      "#forestfires",
+      "#1871",
+      "#americanhistory"
+    ],
+    "image_queries": [
+      "Peshtigo fire 1871",
+      "Peshtigo Fire Cemetery",
+      "Peshtigo fire illustration"
+    ],
+    "claims": [
+      "The Peshtigo Fire happened on October 8, 1871, in northeastern Wisconsin.",
+      "It covered much of the southern Door Peninsula and parts of Michigan's Upper Peninsula.",
+      "Peshtigo was the largest community in the affected area, with about 1,700 residents.",
+      "About 1.2 million acres burned.",
+      "The Great Chicago Fire occurred the same day.",
+      "The Peshtigo fire killed at least five times as many people as the Chicago fire.",
+      "Slash-and-burn clearing for farming and railroad construction was common.",
+      "An eastward-moving cold front raised the wind speed and several slash-and-burn fires merged.",
+      "The summer had been tinder dry.",
+      "Since 1883 some have suggested fragments of Biela's Comet caused the fires.",
+      "No external source of ignition was needed because many small fires were already burning.",
+      "Gess and Lutz describe firestorm flames of at least 2,000 degrees Fahrenheit on winds of 110 mph or stronger.",
+      "Rev. Peter Pernin wrote an eyewitness account.",
+      "Pernin said the fire seemed to jump the Peshtigo River using the bridges and upward air drafts and burned both sides of town.",
+      "Survivors reported a fire whirl, described as a tornado, that lifted rail cars and houses into the air.",
+      "Many people escaped by immersing themselves in the Peshtigo River, wells or other water.",
+      "Some drowned and others died of hypothermia in the river.",
+      "Williamsonville had 76 residents, only 19 survived, and it was never rebuilt.",
+      "An accurate death toll has never been determined because local records were destroyed.",
+      "Estimates vary from 1,200 to 2,400 deaths.",
+      "The 1873 Report to the Wisconsin Legislature listed 1,182 dead or missing residents.",
+      "The Town of Peshtigo had 1,749 residents in 1870.",
+      "More than 350 bodies were buried in a mass grave because no one was left to identify them.",
+      "Rutkow (2012) writes that the event prompted almost no change to lumber industry practices or settlers' approach to life in forests.",
+      "Industrial logging and forest fires increased in the following decades.",
+      "Wisconsin had major fires in 1880, 1891, 1894, 1897, 1908, 1910, 1923, 1931 and 1936.",
+      "Losing half a million acres a year was not uncommon.",
+      "Peshtigo has roughly 3,500 residents today.",
+      "The Peshtigo Fire Museum is just west of U.S. Highway 41 and has a graveyard dedicated to victims.",
+      "A memorial was dedicated on October 8, 2012, at the bridge over the Peshtigo River."
+    ],
+    "related_video_id": null,
+    "checked": true,
+    "source_line": "Text source: Wikipedia, \"Peshtigo fire\" (CC BY-SA). Photos: G. J. Tisdale, public domain, via Wikimedia Commons."
+  },
+  "folder": "posts/2026-12-19-1327-peshtigo-fire",
+  "teaser": false,
+  "sponsor": null
+}
