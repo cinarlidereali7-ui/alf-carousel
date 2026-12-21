@@ -1,0 +1,111 @@
+{
+  "topic": "Biltmore Forest School",
+  "source": {
+    "title": "Biltmore Forest School",
+    "url": "https://en.wikipedia.org/wiki/Biltmore_Forest_School"
+  },
+  "photos": [
+    {
+      "title": "File:Sir William Schlich07.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Sir_William_Schlich07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Sir_William_Schlich07.jpg",
+      "license": "Public domain",
+      "basis": "author died 70+ years ago (Commons PD-old category)",
+      "year": 1892,
+      "author": "",
+      "credit": "http://www.foresthistory.org/research/Biltmore_Project/SchenckMssImages.html"
+    }
+  ],
+  "post": {
+    "kicker": "Biltmore Estate, North Carolina · 1896",
+    "slides": [
+      {
+        "type": "cover",
+        "headline": "The First Forestry School Used Abandoned Farm Buildings"
+      },
+      {
+        "type": "text",
+        "text": "George Vanderbilt brought Carl Schenck over from Germany in 1895 to look after the forest on his Biltmore Estate in western North Carolina. Schenck took the job over from Gifford Pinchot. He needed extra hands, and local young men and other volunteers came to work as unpaid apprentices.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "The start date depends on who you ask. The Biltmore Company says the school opened on September 1, 1898. Schenck wrote that no formal opening ever happened. He had taught a small, informal group in 1896 and 1897, and the first catalog came out in 1898.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "The course lasted a year. Schenck lectured three or four hours a day, and former student Cap Eldridge remembered spending the rest of it hurrying along behind him in the woods while he did his estate work and explained it. Students learned felling, sawing, machinery and nursery care.",
+        "with_photo": true
+      },
+      {
+        "type": "text",
+        "text": "Housing was a problem. Students were told to find their own place in the abandoned farmhouses and cabins nearby, and the buildings at the Pink Beds summer camp had names like Hell Hole and Rest for the Wicked. Tuition was $200 a year, against $175 at Harvard that year.",
+        "with_photo": true
+      },
+      {
+        "type": "text",
+        "text": "In 1903, after a disagreement, Gifford Pinchot wrote to Vanderbilt asking him to shut the school down. Schenck replied with a five-page letter listing what his graduates had done, and he pointed out that no student of his had ever failed the Forest Service exam. By 1904 the two seemed to have settled things, and Pinchot was hiring graduates again.",
+        "with_photo": false
+      },
+      {
+        "type": "text",
+        "text": "Vanderbilt wanted to sell part of the forest in 1908, and the two men argued heatedly. In April 1909 he asked Schenck to resign, and Schenck worked until his contract ended in November. The school kept going elsewhere, including the logging village of Sunburst, and closed in 1913.",
+        "with_photo": false
+      },
+      {
+        "type": "end",
+        "text": "The school grounds are now part of the Cradle of Forestry in America, a 6,500-acre site in Pisgah National Forest dedicated on October 20, 1964. Its trails pass some original school buildings and a 1914 Climax logging locomotive.",
+        "with_photo": false
+      }
+    ],
+    "caption": "Carl Schenck started teaching forestry on George Vanderbilt's Biltmore Estate in the 1890s, and his students spent most afternoons trailing him through the woods instead of sitting at desks. Even the opening date is disputed, since the Biltmore Company says September 1, 1898 while Schenck wrote that there was never a formal opening. The grounds are now part of Pisgah National Forest in North Carolina.",
+    "hashtags": [
+      "#logginghistory",
+      "#forestry",
+      "#BiltmoreForestSchool",
+      "#CradleOfForestry",
+      "#PisgahNationalForest",
+      "#NorthCarolinaHistory"
+    ],
+    "image_queries": [
+      "Biltmore Forest School",
+      "Carl A. Schenck forester",
+      "Cradle of Forestry in America Pisgah"
+    ],
+    "claims": [
+      "George W. Vanderbilt brought Carl A. Schenck from Germany to the Biltmore Estate in 1895.",
+      "Schenck managed the estate's forest lands in western North Carolina.",
+      "Schenck replaced Gifford Pinchot as the estate forester.",
+      "Local young men and other volunteers worked for free as apprentices.",
+      "Schenck established the school using abandoned farm buildings on the estate.",
+      "The Biltmore Company says the school opened on September 1, 1898.",
+      "Schenck wrote that there was never a formal opening and that the first catalog was issued in 1898.",
+      "Schenck ran the school informally for a small group of students in 1896 and 1897.",
+      "The school offered a one-year course.",
+      "Schenck lectured three or four hours a day.",
+      "Former student Cap Eldridge recalled students hurrying behind Schenck in the woods while he explained his duties.",
+      "Students learned felling, sawing, operating machinery and caring for tree nurseries.",
+      "Students were told to find their own lodging among abandoned farmhouses and cabins.",
+      "Buildings at the Pink Beds summer camp were called Hell Hole and Rest for the Wicked, among other names.",
+      "Tuition was $200 a year, while Harvard tuition was $175 in the same year.",
+      "In 1903, after a disagreement, Pinchot wrote Vanderbilt asking him to close the school.",
+      "Schenck replied with a five-page letter noting the accomplishments of the school's graduates.",
+      "Schenck stated that none of his students had failed the Forest Service exam.",
+      "By 1904 the differences seemed to have been resolved and Pinchot again hired graduates.",
+      "In 1908 Schenck and Vanderbilt disagreed heatedly because Vanderbilt wanted to sell part of the forests.",
+      "Vanderbilt asked Schenck to resign in April 1909, and Schenck worked until his contract ended in November 1909.",
+      "The school continued at other locations, including the logging village of Sunburst in Haywood County.",
+      "The school closed in 1913.",
+      "The school grounds are now part of the Cradle of Forestry in America in Pisgah National Forest.",
+      "The Cradle of Forestry is a 6,500-acre site dedicated on October 20, 1964.",
+      "Its trails include some of the school's original buildings and a 1914 Climax logging locomotive."
+    ],
+    "related_video_id": null,
+    "checked": true,
+    "source_line": "Text source: Wikipedia, \"Biltmore Forest School\" (CC BY-SA). Photos: public domain, via Wikimedia Commons."
+  },
+  "folder": "posts/2026-12-21-0000-biltmore-forest-school",
+  "teaser": false,
+  "sponsor": null
+}
