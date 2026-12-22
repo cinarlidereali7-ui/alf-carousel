@@ -167,6 +167,36 @@ def publish_instagram_reel_url(ig_user_id: str, video_url: str, text: str, ai: b
     return _check(r)["id"]
 
 
+def repo_video_urls(item: dict, path: Path) -> list[str]:
+    """İkinci yedek yol (22 Aralık 2026): videonun tek parça hâlini depoda ayrı bir dala koyup
+    herkese açık adresini ver. jsDelivr videoyu video/mp4 olarak sunar; raw.githubusercontent yedek.
+    Sadece GitHub Actions içinde çalışır (push yetkisi orada var)."""
+    import subprocess
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if not repo:
+        raise RuntimeError("GITHUB_REPOSITORY yok; depo adresiyle deneme sadece Actions'ta çalışır.")
+    rel = f"reels_media/{item['id']}.mp4"
+    branch = f"reels-media-{item['id']}"
+    git = ["git", "-c", "user.name=alf-bot", "-c", "user.email=alf-bot@users.noreply.github.com"]
+    cur = subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=ROOT, capture_output=True,
+                         text=True, check=True).stdout.strip()
+    subprocess.run(["git", "stash", "--include-untracked"], cwd=ROOT, check=True)
+    try:
+        subprocess.run(["git", "checkout", "-q", "-B", branch], cwd=ROOT, check=True)
+        (ROOT / "reels_media").mkdir(exist_ok=True)
+        (ROOT / rel).write_bytes(path.read_bytes())
+        subprocess.run(["git", "add", "-f", rel], cwd=ROOT, check=True)
+        subprocess.run(git + ["commit", "-q", "-m", f"Instagram için video: {item['id']}"], cwd=ROOT, check=True)
+        subprocess.run(["git", "push", "-q", "-f", "origin", f"{branch}:{branch}"], cwd=ROOT, check=True)
+        sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True,
+                             check=True).stdout.strip()
+    finally:
+        subprocess.run(["git", "checkout", "-q", "-f", cur], cwd=ROOT, check=False)
+        subprocess.run(["git", "stash", "pop"], cwd=ROOT, check=False)
+    return [f"https://cdn.jsdelivr.net/gh/{repo}@{sha}/{rel}",
+            f"https://raw.githubusercontent.com/{repo}/{sha}/{rel}"]
+
+
 def publish_facebook_reel(page_id: str, path: Path, text: str, ai: bool = True) -> str:
     r = requests.post(f"{G}/{page_id}/video_reels", data={
         "upload_phase": "start", "access_token": _token()}, timeout=120)
@@ -267,7 +297,10 @@ def cmd_next() -> int:
     # Elle çalıştırmada ONLY_ID verilirse o Short paylaşılır (YouTube beklenmez).
     only = os.environ.get("ONLY_ID", "").strip()
     if only:
-        it = next((i for i in items if i["id"] == only and not i.get("posted")), None)
+        # Instagram'ın 3 kez reddettiği (sadece Facebook'ta kalan) bir Short da elle yeniden denenebilir;
+        # Facebook'ta zaten olduğu için oraya tekrar gitmez, sadece Instagram denenir.
+        it = next((i for i in items if i["id"] == only and (not i.get("posted") or (
+            i.get("ig_skipped") and not i.get("instagram_id")))), None)
     elif any(i.get("yt_title") for i in items if not i.get("posted")):
         it = next_from_youtube(items)
         if not it:
@@ -322,7 +355,23 @@ def cmd_next() -> int:
             print("Instagram Reels (Facebook adresiyle):", it["instagram_id"])
             ig_error = None
         except Exception as e:
-            errors.append(f"Instagram: ilk deneme: {ig_error}; yedek yol: {e}")
+            fb_err = e
+            print("Instagram (Facebook adresiyle) başarısız, depodaki kopyanın adresiyle denenecek:", e)
+            repo_err = None
+            try:
+                for url in repo_video_urls(it, path):
+                    try:
+                        it["instagram_id"] = publish_instagram_reel_url(
+                            os.environ["IG_USER_ID"], url, caption(it, "instagram"), ai=it.get("ai_visuals", True))
+                        print("Instagram Reels (depo adresiyle):", it["instagram_id"], url)
+                        break
+                    except Exception as e2:
+                        repo_err = e2
+                        print("Olmadı:", url, e2)
+            except Exception as e3:
+                repo_err = e3
+            if not it.get("instagram_id"):
+                errors.append(f"Instagram: ilk deneme: {ig_error}; Facebook adresi: {fb_err}; depo adresi: {repo_err}")
             ig_error = None
         save(items)
     if ig_error:
@@ -330,12 +379,15 @@ def cmd_next() -> int:
     if ig_on and not it.get("instagram_id"):
         # Instagram üst üste 3 kez reddederse sıra tıkanmasın: Facebook'ta yayındaysa geç, uyarı yine açılır.
         it["ig_failures"] = it.get("ig_failures", 0) + 1
-        if it["ig_failures"] >= 3 and it.get("facebook_id"):
+        if it["ig_failures"] >= 3 and it.get("facebook_id") and not it.get("ig_skipped"):
             it["ig_skipped"] = True
             it["posted"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             errors.append("Instagram 3 kez reddetti; bu Short sadece Facebook'ta kaldı, sıra devam ediyor.")
         save(items)
-    if (not ig_on or it.get("instagram_id")) and (not fb_on or it.get("facebook_id")):
+    if it.get("instagram_id") and it.pop("ig_skipped", None):
+        it["ig_retried"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        save(items)
+    elif (not ig_on or it.get("instagram_id")) and (not fb_on or it.get("facebook_id")):
         it["posted"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         save(items)
     if errors:
