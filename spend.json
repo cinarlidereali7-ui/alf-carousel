@@ -1223,5 +1223,12 @@
     "model": "claude-sonnet-5-5",
     "in": 2255,
     "out": 651
+  },
+  {
+    "date": "2027-01-01",
+    "purpose": "prepare",
+    "model": "claude-haiku-5-5",
+    "in": 576,
+    "out": 179
   }
 ]
